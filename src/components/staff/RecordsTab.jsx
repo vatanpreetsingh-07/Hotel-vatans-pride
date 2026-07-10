@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+﻿import React, { useState, useMemo } from "react";
 import { SectionHeading } from "../shared/Shell";
 
 /* ── tiny helpers ─────────────────────────────────────────────────────────── */
@@ -57,7 +57,7 @@ function SummaryCards({ checkInLog, orders, rooms }) {
     .reduce((s, o) => s + Number(o.total || 0), 0);
 
   const cards = [
-    { icon: "🛏️", label: "Check-Ins (Total)", value: totalCheckIns, color: "#1c3a2e" },
+    { icon: "🛏️", label: "Check-Ins (Total)", value: totalCheckIns, color: "#3a1c2e" },
     { icon: "🔑", label: "Check-Outs (Total)", value: totalCheckOuts, color: "#7c2d2d" },
     { icon: "🏨", label: "Rooms Occupied Now", value: currentlyOccupied, color: "#b9924f" },
     { icon: "🍽️", label: "Food Revenue (Total)", value: fmt(totalFoodRevenue), color: "#4c7a3f" },
@@ -132,7 +132,7 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
               display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center",
               padding: "10px 14px", background: "#f9f5ec", borderBottom: "1px solid #ede3c8"
             }}>
-              <span className="hms-mono" style={{ fontWeight: 700, color: "#1c3a2e", fontSize: 13 }}>
+              <span className="hms-mono" style={{ fontWeight: 700, color: "#3a1c2e", fontSize: 13 }}>
                 Room {entry.roomNumber}
               </span>
               <span style={{ fontWeight: 600, fontSize: 13 }}>{entry.guestName}</span>
@@ -149,12 +149,12 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0, padding: "10px 14px", borderBottom: "1px solid #f0e8d4" }}>
               <div>
                 <div style={{ fontSize: 10.5, color: "#9c8862", fontWeight: 600, marginBottom: 2 }}>CHECK-IN</div>
-                <div style={{ fontSize: 12.5, color: "#1c3a2e" }}>{fmtDate(entry.timestamp)}</div>
+                <div style={{ fontSize: 12.5, color: "#3a1c2e" }}>{fmtDate(entry.timestamp)}</div>
                 {entry.checkInDate && <div style={{ fontSize: 11, color: "#9c8862" }}>({entry.checkInDate})</div>}
               </div>
               <div>
                 <div style={{ fontSize: 10.5, color: "#9c8862", fontWeight: 600, marginBottom: 2 }}>CHECK-OUT</div>
-                <div style={{ fontSize: 12.5, color: checkOut ? "#1c3a2e" : "#b9924f" }}>
+                <div style={{ fontSize: 12.5, color: checkOut ? "#3a1c2e" : "#b9924f" }}>
                   {checkOut ? fmtDate(checkOut.timestamp) : "Still Occupied"}
                 </div>
               </div>
@@ -172,12 +172,12 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
                   { label: "Grand Total", value: fmt(grandTotal), highlight: true },
                 ].map((item) => (
                   <div key={item.label} style={{
-                    background: item.highlight ? "#1c3a2e" : "#f4eee0",
+                    background: item.highlight ? "#3a1c2e" : "#f4eee0",
                     borderRadius: 6, padding: "8px 10px",
                     border: item.highlight ? "none" : "1px solid #ede3c8"
                   }}>
                     <div style={{ fontSize: 10, color: item.highlight ? "#b9924f" : "#9c8862", fontWeight: 600, marginBottom: 2 }}>{item.label}</div>
-                    <div style={{ fontSize: 13, fontWeight: item.bold || item.highlight ? 800 : 600, color: item.highlight ? "#f4eee0" : "#1c3a2e" }}>
+                    <div style={{ fontSize: 13, fontWeight: item.bold || item.highlight ? 800 : 600, color: item.highlight ? "#f4eee0" : "#3a1c2e" }}>
                       {item.value}
                     </div>
                   </div>
@@ -211,7 +211,7 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
    ══════════════════════════════════════════════════════════════════════════════ */
 function FoodOrdersTable({ orders }) {
   const statusColors = {
-    Received: "#7c2d2d", Accepted: "#1c3a2e", Preparing: "#b9924f",
+    Received: "#7c2d2d", Accepted: "#3a1c2e", Preparing: "#b9924f",
     Prepared: "#d97706", Delivered: "#4c7a3f", Placed: "#8a7d5f", Served: "#4c7a3f"
   };
 
@@ -224,7 +224,7 @@ function FoodOrdersTable({ orders }) {
         <thead>
           <tr style={{ background: "#f4eee0", borderBottom: "2px solid #ddd1ae" }}>
             {["#", "Guest", "Items", "Type", "Payment", "Amount", "Status", "Time"].map((h) => (
-              <th key={h} style={{ padding: "8px 10px", textAlign: "left", fontWeight: 700, color: "#1c3a2e", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>{h}</th>
+              <th key={h} style={{ padding: "8px 10px", textAlign: "left", fontWeight: 700, color: "#3a1c2e", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>{h}</th>
             ))}
           </tr>
         </thead>
@@ -256,7 +256,7 @@ function FoodOrdersTable({ orders }) {
                   />
                   <div style={{ fontSize: 10, color: "#9c8862", marginTop: 3 }}>{paymentLabel.replace(/Paid via |Pay at /i, "").split(" - ")[0]}</div>
                 </td>
-                <td style={{ padding: "8px 10px", fontWeight: 800, color: "#1c3a2e", fontFamily: "monospace" }}>{fmt(o.total)}</td>
+                <td style={{ padding: "8px 10px", fontWeight: 800, color: "#3a1c2e", fontFamily: "monospace" }}>{fmt(o.total)}</td>
                 <td style={{ padding: "8px 10px" }}>
                   <Badge label={o.status} color={statusColors[o.status] || "#6b5f47"} />
                 </td>
@@ -345,7 +345,7 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
 
   const catColors = {
     "Food": { color: "#4c7a3f", bg: "#eaf1e3" },
-    "Room Checkout": { color: "#1c3a2e", bg: "#dce8e0" },
+    "Room Checkout": { color: "#3a1c2e", bg: "#e8dce4" },
   };
 
   return (
@@ -354,7 +354,7 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 20 }}>
         {[
           { label: "Total Collected", value: fmt(totalPaid + (totalRoomCharged)), color: "#4c7a3f", bg: "#eaf1e3" },
-          { label: "Online Paid", value: fmt(totalPaid), color: "#1c3a2e", bg: "#dce8e0" },
+          { label: "Online Paid", value: fmt(totalPaid), color: "#3a1c2e", bg: "#e8dce4" },
           { label: "Room Charged (Dining)", value: fmt(totalRoomCharged), color: "#b9924f", bg: "#fdf3dc" },
           { label: "Pending / Counter", value: fmt(totalPending), color: "#7c2d2d", bg: "#fdf0ef" },
         ].map((t) => (
@@ -371,7 +371,7 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
           <thead>
             <tr style={{ background: "#f4eee0", borderBottom: "2px solid #ddd1ae" }}>
               {["Date/Time", "Category", "Guest", "Room", "Description", "Paid", "Pending", "Method"].map((h) => (
-                <th key={h} style={{ padding: "8px 10px", textAlign: "left", fontWeight: 700, color: "#1c3a2e", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>{h}</th>
+                <th key={h} style={{ padding: "8px 10px", textAlign: "left", fontWeight: 700, color: "#3a1c2e", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -404,7 +404,7 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
             })}
           </tbody>
           <tfoot>
-            <tr style={{ background: "#1c3a2e", color: "#f4eee0" }}>
+            <tr style={{ background: "#3a1c2e", color: "#f4eee0" }}>
               <td colSpan={5} style={{ padding: "10px 14px", fontWeight: 700, fontSize: 13 }}>TOTALS</td>
               <td style={{ padding: "10px 14px", fontWeight: 800, fontFamily: "monospace", color: "#b9924f" }}>{fmt(totalPaid + totalRoomCharged)}</td>
               <td style={{ padding: "10px 14px", fontWeight: 800, fontFamily: "monospace", color: "#f4a582" }}>{fmt(totalPending)}</td>
@@ -431,7 +431,7 @@ function ActivityTimeline({ checkInLog, orders }) {
       icon: l.type === "checkin" ? "🛎️" : "🔑",
       title: l.type === "checkin" ? `Check-In: ${l.guestName}` : `Check-Out: ${l.guestName}`,
       sub: `Room ${l.roomNumber}${l.phone ? ` · 📱 ${l.phone}` : ""}`,
-      color: l.type === "checkin" ? "#1c3a2e" : "#7c2d2d",
+      color: l.type === "checkin" ? "#3a1c2e" : "#7c2d2d",
     });
   });
 
@@ -470,7 +470,7 @@ function ActivityTimeline({ checkInLog, orders }) {
               {e.icon}
             </div>
             <div style={{ flex: 1, paddingTop: 4 }}>
-              <div style={{ fontWeight: 700, fontSize: 13, color: "#1c3a2e" }}>{e.title}</div>
+              <div style={{ fontWeight: 700, fontSize: 13, color: "#3a1c2e" }}>{e.title}</div>
               <div style={{ fontSize: 12, color: "#6b5f47", marginTop: 2 }}>{e.sub}</div>
               <div style={{ fontSize: 10.5, color: "#b9924f", marginTop: 3, fontFamily: "monospace" }}>{fmtDate(e.time)}</div>
             </div>
@@ -541,7 +541,7 @@ export default function RecordsTab({ rooms, orders, checkInLog }) {
             style={{
               flex: "1 1 auto", padding: "8px 10px", fontSize: 12.5, fontWeight: 700,
               border: "none", borderRadius: 6, cursor: "pointer", transition: "all 0.15s",
-              background: sub === t.key ? "#1c3a2e" : "transparent",
+              background: sub === t.key ? "#3a1c2e" : "transparent",
               color: sub === t.key ? "#f4eee0" : "#6b5f47",
               whiteSpace: "nowrap",
             }}

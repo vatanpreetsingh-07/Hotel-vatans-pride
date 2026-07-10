@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 
 export default function IntroScreen({ onEnter }) {
   return (
@@ -8,7 +8,7 @@ export default function IntroScreen({ onEnter }) {
         position: "sticky",
         top: 0,
         zIndex: 100,
-        backgroundColor: "#1c3a2e",
+        backgroundColor: "#3a1c2e",
         padding: "16px 24px",
         display: "flex",
         justifyContent: "space-between",
@@ -43,7 +43,7 @@ export default function IntroScreen({ onEnter }) {
         <h1 className="hms-serif" style={{ fontSize: "clamp(32px, 5vw, 64px)", margin: 0, fontWeight: 700, letterSpacing: "0.02em" }}>
           HOTEL VATAN'S PRIDE
         </h1>
-        <p className="hms-mono" style={{ fontSize: "clamp(12px, 2vw, 16px)", color: "#a8b8ae", letterSpacing: "0.15em", marginTop: 12 }}>
+        <p className="hms-mono" style={{ fontSize: "clamp(12px, 2vw, 16px)", color: "#b8a8b4", letterSpacing: "0.15em", marginTop: 12 }}>
           Safidon, Jind, Haryana
         </p>
         <div style={{ marginTop: 24 }}>
@@ -67,7 +67,7 @@ export default function IntroScreen({ onEnter }) {
               <div className="hms-mono" style={{ fontSize: 11, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 6 }}>
                 LEGACY OF HOSPITALITY
               </div>
-              <h2 className="hms-serif" style={{ fontSize: 32, color: "#1c3a2e", margin: 0 }}>
+              <h2 className="hms-serif" style={{ fontSize: 32, color: "#3a1c2e", margin: 0 }}>
                 About the Hotel
               </h2>
               <div className="hms-divider" style={{ margin: "16px 0" }}></div>
@@ -88,7 +88,7 @@ export default function IntroScreen({ onEnter }) {
               padding: 20,
               marginTop: 10
             }}>
-              <h4 className="hms-serif" style={{ fontSize: 18, color: "#1c3a2e", margin: "0 0 10px 0" }}>
+              <h4 className="hms-serif" style={{ fontSize: 18, color: "#3a1c2e", margin: "0 0 10px 0" }}>
                 Our Address
               </h4>
               <p style={{ color: "#6b5f47", fontSize: 14, margin: "0 0 4px 0" }}>
@@ -102,7 +102,7 @@ export default function IntroScreen({ onEnter }) {
 
           {/* Right Column: Owner Profile Card */}
           <div style={{
-            background: "#1c3a2e",
+            background: "#3a1c2e",
             color: "#f4eee0",
             borderRadius: 8,
             padding: 36,
@@ -124,6 +124,52 @@ export default function IntroScreen({ onEnter }) {
                 }}
               />
             </div>
+
+            {/* Owner Name Plate */}
+            <div style={{
+              display: "inline-block",
+              background: "linear-gradient(135deg, #c9a84c 0%, #e8c97a 30%, #b9924f 55%, #e8c97a 75%, #c9a84c 100%)",
+              border: "2px solid #8a6a28",
+              borderRadius: 4,
+              padding: "10px 28px",
+              marginBottom: 18,
+              boxShadow: "0 2px 8px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.25), inset 0 -1px 2px rgba(0,0,0,0.2)",
+              position: "relative"
+            }}>
+              {/* Screw corners */}
+              {[{ top: 4, left: 4 }, { top: 4, right: 4 }, { bottom: 4, left: 4 }, { bottom: 4, right: 4 }].map((pos, i) => (
+                <div key={i} style={{
+                  position: "absolute",
+                  width: 5,
+                  height: 5,
+                  borderRadius: "50%",
+                  background: "radial-gradient(circle at 35% 35%, #f0d080, #8a6a28)",
+                  boxShadow: "0 1px 2px rgba(0,0,0,0.4)",
+                  ...pos
+                }} />
+              ))}
+              <div style={{
+                fontFamily: "'Georgia', serif",
+                fontSize: 14,
+                fontWeight: 700,
+                letterSpacing: "0.28em",
+                color: "#1c2b1e",
+                textShadow: "0 1px 1px rgba(255,255,255,0.4)",
+                whiteSpace: "nowrap"
+              }}>
+                VATAN PREET SINGH
+              </div>
+              <div style={{
+                fontSize: 9,
+                letterSpacing: "0.18em",
+                color: "#3a2a0a",
+                marginTop: 3,
+                fontFamily: "sans-serif",
+                opacity: 0.75
+              }}>
+                OWNER &amp; FOUNDER
+              </div>
+            </div>
             
             <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 4 }}>
               FOUNDER & PROPRIETOR
@@ -139,7 +185,7 @@ export default function IntroScreen({ onEnter }) {
               margin: "12px auto"
             }}></div>
             
-            <p style={{ color: "#a8b8ae", fontSize: 13.5, lineHeight: 1.6, fontStyle: "italic", margin: 0 }}>
+            <p style={{ color: "#b8a8b4", fontSize: 13.5, lineHeight: 1.6, fontStyle: "italic", margin: 0 }}>
               "Welcome to HOTEL VATAN'S PRIDE. Our vision was to create a landmark of fine stays, premium dining, and boutique room service in Safidon. We guarantee a level of luxury and personalized attention that makes every guest feel like royalty. Thank you for choosing us."
             </p>
           </div>
@@ -147,7 +193,7 @@ export default function IntroScreen({ onEnter }) {
       </section>
 
       {/* Experience / Galleries Section */}
-      <section style={{ backgroundColor: "#12271e", color: "#f4eee0", padding: "75px 20px" }}>
+      <section style={{ backgroundColor: "#27121e", color: "#f4eee0", padding: "75px 20px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           
           <div style={{ textAlign: "center", marginBottom: 45 }}>
@@ -166,8 +212,8 @@ export default function IntroScreen({ onEnter }) {
           }}>
             {/* Gallery Card 1: Rooms */}
             <div className="hms-card" style={{
-              background: "#1c3a2e",
-              border: "1px solid #3a5548",
+              background: "#3a1c2e",
+              border: "1px solid #553a48",
               padding: 0,
               overflow: "hidden",
               display: "flex",
@@ -187,7 +233,7 @@ export default function IntroScreen({ onEnter }) {
                 <h3 className="hms-serif" style={{ fontSize: 20, color: "#fff", margin: "0 0 8px 0" }}>
                   Boutique Suites
                 </h3>
-                <p style={{ color: "#a8b8ae", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
+                <p style={{ color: "#b8a8b4", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
                   Beautifully designed guest chambers complete with luxury bedding, high-speed Wi-Fi, intelligent digital assistants, and round-the-clock room service.
                 </p>
               </div>
@@ -195,8 +241,8 @@ export default function IntroScreen({ onEnter }) {
 
             {/* Gallery Card 2: Cafe */}
             <div className="hms-card" style={{
-              background: "#1c3a2e",
-              border: "1px solid #3a5548",
+              background: "#3a1c2e",
+              border: "1px solid #553a48",
               padding: 0,
               overflow: "hidden",
               display: "flex",
@@ -216,7 +262,7 @@ export default function IntroScreen({ onEnter }) {
                 <h3 className="hms-serif" style={{ fontSize: 20, color: "#fff", margin: "0 0 8px 0" }}>
                   Pride Cafe & Lounge
                 </h3>
-                <p style={{ color: "#a8b8ae", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
+                <p style={{ color: "#b8a8b4", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
                   Relax and unwind in our cozy ambient lounge. Ideal for high teas, business sessions, and quick gourmet treats brewed to absolute perfection.
                 </p>
               </div>
@@ -224,8 +270,8 @@ export default function IntroScreen({ onEnter }) {
 
             {/* Gallery Card 3: Dining */}
             <div className="hms-card" style={{
-              background: "#1c3a2e",
-              border: "1px solid #3a5548",
+              background: "#3a1c2e",
+              border: "1px solid #553a48",
               padding: 0,
               overflow: "hidden",
               display: "flex",
@@ -245,7 +291,7 @@ export default function IntroScreen({ onEnter }) {
                 <h3 className="hms-serif" style={{ fontSize: 20, color: "#fff", margin: "0 0 8px 0" }}>
                   Gourmet Kitchen
                 </h3>
-                <p style={{ color: "#a8b8ae", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
+                <p style={{ color: "#b8a8b4", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
                   Delight your taste buds with our signature cuisines. Crafted by master chefs using local fresh produce to bring authentic flavor right to your plate.
                 </p>
               </div>
@@ -256,23 +302,23 @@ export default function IntroScreen({ onEnter }) {
 
       {/* Footer CTA */}
       <footer style={{
-        backgroundColor: "#1c3a2e",
-        borderTop: "1px solid #3a5548",
+        backgroundColor: "#3a1c2e",
+        borderTop: "1px solid #553a48",
         padding: "40px 24px",
         textAlign: "center",
-        color: "#a8b8ae"
+        color: "#b8a8b4"
       }}>
         <h3 className="hms-serif" style={{ fontSize: 24, color: "#f4eee0", margin: "0 0 12px 0" }}>
           Ready to experience HOTEL VATAN'S PRIDE?
         </h3>
-        <p style={{ fontSize: 14, margin: "0 0 24px 0", color: "#a8b8ae" }}>
+        <p style={{ fontSize: 14, margin: "0 0 24px 0", color: "#b8a8b4" }}>
           Explore room booking and order gourmet meals directly through our digital management system.
         </p>
         <button className="hms-btn brass" onClick={onEnter} style={{ padding: "12px 28px" }}>
           Enter Portal Now
         </button>
         
-        <div className="hms-divider" style={{ maxWidth: 400, margin: "24px auto", borderColor: "#3a5548" }}></div>
+        <div className="hms-divider" style={{ maxWidth: 400, margin: "24px auto", borderColor: "#553a48" }}></div>
         
         <p className="hms-mono" style={{ fontSize: 11, margin: 0, color: "#b9924f" }}>
           EST. 2026 — Safidon • Jind • Haryana

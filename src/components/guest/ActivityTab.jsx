@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { SectionHeading } from "../shared/Shell";
 
 export default function ActivityTab({ orders, guest, rooms }) {
@@ -9,7 +9,7 @@ export default function ActivityTab({ orders, guest, rooms }) {
   const statusStyle = {
     Placed: "#8a7d5f", // Legacy fallback
     Received: "#7c2d2d",
-    Accepted: "#1c3a2e",
+    Accepted: "#3a1c2e",
     Preparing: "#b9924f",
     Prepared: "#d97706",
     Delivered: "#4c7a3f",

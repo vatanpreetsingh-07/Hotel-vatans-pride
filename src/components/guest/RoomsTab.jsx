@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { SectionHeading } from "../shared/Shell";
 import PaymentModal from "../shared/PaymentModal";
 
@@ -54,7 +54,7 @@ export default function RoomsTab({ rooms, bookRoom, guest }) {
                   style={{ width: "100%", height: 170, objectFit: "cover", borderRadius: 6, border: "1px solid #ddd1ae" }}
                 />
                 <div>
-                  <h3 className="hms-serif" style={{ fontSize: 19, margin: "0 0 6px 0", color: "#1c3a2e" }}>{type} Room</h3>
+                  <h3 className="hms-serif" style={{ fontSize: 19, margin: "0 0 6px 0", color: "#3a1c2e" }}>{type} Room</h3>
                   <p style={{ fontSize: 12.5, color: "#6b5f47", margin: "0 0 10px 0", lineHeight: 1.5 }}>{details.desc}</p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {details.amenities.map((a) => (

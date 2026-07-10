@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 
 export default function Toast({ message }) {
   if (!message) return null;
@@ -8,7 +8,7 @@ export default function Toast({ message }) {
         position: "sticky",
         top: 0,
         zIndex: 50,
-        background: "#1c3a2e",
+        background: "#3a1c2e",
         color: "#f4eee0",
         padding: "10px 20px",
         fontSize: 13,

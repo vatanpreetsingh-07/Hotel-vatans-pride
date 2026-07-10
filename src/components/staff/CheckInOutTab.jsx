@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { SectionHeading } from "../shared/Shell";
 import { ROOM_TYPES } from "../../data/seedData";
 
@@ -95,7 +95,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
     border: "none",
     borderBottom: activeSection === key ? "3px solid #b9924f" : "3px solid transparent",
     background: "transparent",
-    color: activeSection === key ? "#1c3a2e" : "#6b5f47",
+    color: activeSection === key ? "#3a1c2e" : "#6b5f47",
     letterSpacing: "0.03em",
     textTransform: "uppercase",
     transition: "all 0.15s ease",
@@ -123,7 +123,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, alignItems: "start" }}>
           {/* Form */}
           <form onSubmit={handleCheckIn}>
-            <h3 className="hms-serif" style={{ fontSize: 20, color: "#1c3a2e", margin: "0 0 20px 0" }}>
+            <h3 className="hms-serif" style={{ fontSize: 20, color: "#3a1c2e", margin: "0 0 20px 0" }}>
               New Guest Check-In
             </h3>
 
@@ -197,7 +197,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
               </div>
               <div style={{ borderTop: "1px dashed #cabf9d", marginTop: 10, paddingTop: 10, display: "flex", justifyContent: "space-between" }}>
                 <span style={{ fontWeight: 700, fontSize: 14 }}>Estimated Total</span>
-                <span style={{ fontWeight: 700, fontSize: 16, color: "#1c3a2e" }}>
+                <span style={{ fontWeight: 700, fontSize: 16, color: "#3a1c2e" }}>
                   {estimatedBill > 0 ? `₹${estimatedBill.toLocaleString()}` : "—"}
                 </span>
               </div>
@@ -231,7 +231,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
       {/* ── CHECK-OUT PANEL ── */}
       {activeSection === "checkout" && (
         <div>
-          <h3 className="hms-serif" style={{ fontSize: 20, color: "#1c3a2e", margin: "0 0 20px 0" }}>
+          <h3 className="hms-serif" style={{ fontSize: 20, color: "#3a1c2e", margin: "0 0 20px 0" }}>
             Current Guests — Check-Out
           </h3>
           {bookedRooms.length === 0 ? (
@@ -249,7 +249,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                     {/* Room header */}
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
                       <div>
-                        <div className="hms-mono" style={{ fontSize: 22, fontWeight: 700, color: "#1c3a2e" }}>
+                        <div className="hms-mono" style={{ fontSize: 22, fontWeight: 700, color: "#3a1c2e" }}>
                           {room.number}
                         </div>
                         <div style={{ fontSize: 12, color: "#6b5f47" }}>{room.type} · Floor {room.floor}</div>
@@ -310,8 +310,8 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                       </div>
 
                       <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px dashed #cabf9d", marginTop: 8, paddingTop: 8 }}>
-                        <span style={{ fontSize: 13, fontWeight: 700, color: "#1c3a2e" }}>Total Due</span>
-                        <span style={{ fontSize: 15, fontWeight: 700, color: "#1c3a2e" }}>₹{bill.grandTotal.toLocaleString()}</span>
+                        <span style={{ fontSize: 13, fontWeight: 700, color: "#3a1c2e" }}>Total Due</span>
+                        <span style={{ fontSize: 15, fontWeight: 700, color: "#3a1c2e" }}>₹{bill.grandTotal.toLocaleString()}</span>
                       </div>
                     </div>
 
@@ -336,7 +336,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
       {/* ── ACTIVITY LOG ── */}
       {activeSection === "log" && (
         <div>
-          <h3 className="hms-serif" style={{ fontSize: 20, color: "#1c3a2e", margin: "0 0 20px 0" }}>
+          <h3 className="hms-serif" style={{ fontSize: 20, color: "#3a1c2e", margin: "0 0 20px 0" }}>
             Check-In / Check-Out Log
           </h3>
           {checkInLog.length === 0 ? (
@@ -409,7 +409,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
               {/* Receipt Header */}
               <div style={{ textAlign: "center", marginBottom: 20, borderBottom: "1px dashed #ddd1ae", paddingBottom: 16 }}>
                 <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.25em", color: "#b9924f", marginBottom: 4 }}>TAX INVOICE / RECEIPT</div>
-                <h3 className="hms-serif" style={{ fontSize: 24, color: "#1c3a2e", margin: 0 }}>HOTEL VATAN'S PRIDE</h3>
+                <h3 className="hms-serif" style={{ fontSize: 24, color: "#3a1c2e", margin: 0 }}>HOTEL VATAN'S PRIDE</h3>
                 <div style={{ fontSize: 11, color: "#6b5f47" }}>GT Road, Jalandhar · Ph: +91 98765 43210</div>
               </div>
 
@@ -429,7 +429,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
               <div style={{ border: "1px solid #ddd1ae", borderRadius: 4, overflow: "hidden", marginBottom: 16 }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, textAlign: "left" }}>
                   <thead>
-                    <tr style={{ background: "#f4eee0", borderBottom: "1px solid #ddd1ae", color: "#1c3a2e", fontWeight: 700 }}>
+                    <tr style={{ background: "#f4eee0", borderBottom: "1px solid #ddd1ae", color: "#3a1c2e", fontWeight: 700 }}>
                       <th style={{ padding: "8px 10px" }}>Description</th>
                       <th style={{ padding: "8px 10px", textAlign: "right" }}>Qty/Nights</th>
                       <th style={{ padding: "8px 10px", textAlign: "right" }}>Amount</th>
@@ -469,7 +469,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                   <span style={{ color: "#6b5f47" }}>GST (12%)</span>
                   <span style={{ fontWeight: 600 }}>₹{bill.tax.toLocaleString()}</span>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, fontWeight: 700, color: "#1c3a2e", marginTop: 4 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, fontWeight: 700, color: "#3a1c2e", marginTop: 4 }}>
                   <span>Total Payable</span>
                   <span>₹{bill.grandTotal.toLocaleString()}</span>
                 </div>
@@ -490,8 +490,8 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                             flex: 1, padding: "8px 0", fontSize: 12.5, fontWeight: 600,
                             borderRadius: 4, border: "1.5px solid",
                             borderColor: checkoutPayMethod === m ? "#b9924f" : "#ddd1ae",
-                            background: checkoutPayMethod === m ? "#1c3a2e" : "transparent",
-                            color: checkoutPayMethod === m ? "#f4eee0" : "#1c3a2e",
+                            background: checkoutPayMethod === m ? "#3a1c2e" : "transparent",
+                            color: checkoutPayMethod === m ? "#f4eee0" : "#3a1c2e",
                             cursor: "pointer", transition: "all 0.15s ease"
                           }}
                         >
@@ -528,7 +528,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                   <div style={{ display: "flex", gap: 10 }}>
                     <button
                       className="hms-btn"
-                      style={{ flex: 1, background: "#1c3a2e" }}
+                      style={{ flex: 1, background: "#3a1c2e" }}
                       onClick={() => window.print()}
                     >
                       🖨️ Print Receipt

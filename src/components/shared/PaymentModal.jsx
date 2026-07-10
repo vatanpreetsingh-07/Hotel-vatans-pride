@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 
 export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
   const [method, setMethod] = useState("card"); // card | upi | netbanking
@@ -151,7 +151,7 @@ export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
               ✓
             </div>
             <style>{`@keyframes scaleIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }`}</style>
-            <h3 className="hms-serif" style={{ fontSize: 22, color: "#1c3a2e", margin: 0 }}>Payment Successful!</h3>
+            <h3 className="hms-serif" style={{ fontSize: 22, color: "#3a1c2e", margin: 0 }}>Payment Successful!</h3>
             <div className="hms-mono" style={{ fontSize: 12, color: "#6b5f47" }}>Txn ID: {txId}</div>
             <div style={{ fontSize: 13, color: "#4c7a3f", fontWeight: 600 }}>Your booking/order has been secured.</div>
           </div>
@@ -161,9 +161,9 @@ export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
         {!loading && !success && (
           <div>
             <div className="hms-mono" style={{ fontSize: 10, color: "#b9924f", letterSpacing: "0.2em", marginBottom: 6 }}>SECURE CHECKOUT</div>
-            <h2 className="hms-serif" style={{ fontSize: 22, color: "#1c3a2e", margin: "0 0 4px 0" }}>Complete Payment</h2>
+            <h2 className="hms-serif" style={{ fontSize: 22, color: "#3a1c2e", margin: "0 0 4px 0" }}>Complete Payment</h2>
             <div style={{ fontSize: 12.5, color: "#6b5f47", marginBottom: 18 }}>
-              {purpose} · <strong style={{ color: "#1c3a2e" }}>₹{amount.toLocaleString()}</strong>
+              {purpose} · <strong style={{ color: "#3a1c2e" }}>₹{amount.toLocaleString()}</strong>
             </div>
 
             {/* Payment Method Selector */}
@@ -173,8 +173,8 @@ export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
                 onClick={() => setMethod("card")}
                 style={{
                   flex: 1, border: "none", padding: "8px 2px", fontSize: 12, fontWeight: 600,
-                  background: method === "card" ? "#1c3a2e" : "transparent",
-                  color: method === "card" ? "#f4eee0" : "#1c3a2e", cursor: "pointer"
+                  background: method === "card" ? "#3a1c2e" : "transparent",
+                  color: method === "card" ? "#f4eee0" : "#3a1c2e", cursor: "pointer"
                 }}
               >
                 💳 Card
@@ -184,8 +184,8 @@ export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
                 onClick={() => setMethod("upi")}
                 style={{
                   flex: 1, border: "none", padding: "8px 2px", fontSize: 12, fontWeight: 600,
-                  background: method === "upi" ? "#1c3a2e" : "transparent",
-                  color: method === "upi" ? "#f4eee0" : "#1c3a2e", cursor: "pointer"
+                  background: method === "upi" ? "#3a1c2e" : "transparent",
+                  color: method === "upi" ? "#f4eee0" : "#3a1c2e", cursor: "pointer"
                 }}
               >
                 📱 UPI QR
@@ -195,8 +195,8 @@ export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
                 onClick={() => setMethod("netbanking")}
                 style={{
                   flex: 1, border: "none", padding: "8px 2px", fontSize: 12, fontWeight: 600,
-                  background: method === "netbanking" ? "#1c3a2e" : "transparent",
-                  color: method === "netbanking" ? "#f4eee0" : "#1c3a2e", cursor: "pointer"
+                  background: method === "netbanking" ? "#3a1c2e" : "transparent",
+                  color: method === "netbanking" ? "#f4eee0" : "#3a1c2e", cursor: "pointer"
                 }}
               >
                 🏛️ Bank
@@ -267,47 +267,47 @@ export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
                   <svg width="180" height="180" viewBox="0 0 100 100" style={{ display: "block" }}>
                     <rect width="100" height="100" fill="#fff" />
                     {/* Corner Position Detection Patterns */}
-                    <rect x="5" y="5" width="25" height="25" fill="#1c3a2e" />
+                    <rect x="5" y="5" width="25" height="25" fill="#3a1c2e" />
                     <rect x="8" y="8" width="19" height="19" fill="#fff" />
-                    <rect x="11" y="11" width="13" height="13" fill="#1c3a2e" />
+                    <rect x="11" y="11" width="13" height="13" fill="#3a1c2e" />
 
-                    <rect x="70" y="5" width="25" height="25" fill="#1c3a2e" />
+                    <rect x="70" y="5" width="25" height="25" fill="#3a1c2e" />
                     <rect x="73" y="8" width="19" height="19" fill="#fff" />
-                    <rect x="76" y="11" width="13" height="13" fill="#1c3a2e" />
+                    <rect x="76" y="11" width="13" height="13" fill="#3a1c2e" />
 
-                    <rect x="5" y="70" width="25" height="25" fill="#1c3a2e" />
+                    <rect x="5" y="70" width="25" height="25" fill="#3a1c2e" />
                     <rect x="8" y="73" width="19" height="19" fill="#fff" />
-                    <rect x="11" y="76" width="13" height="13" fill="#1c3a2e" />
+                    <rect x="11" y="76" width="13" height="13" fill="#3a1c2e" />
 
                     {/* Small Alignments */}
-                    <rect x="75" y="75" width="8" height="8" fill="#1c3a2e" />
+                    <rect x="75" y="75" width="8" height="8" fill="#3a1c2e" />
                     <rect x="77" y="77" width="4" height="4" fill="#fff" />
-                    <rect x="78" y="78" width="2" height="2" fill="#1c3a2e" />
+                    <rect x="78" y="78" width="2" height="2" fill="#3a1c2e" />
 
                     {/* Random QR Data Squares */}
-                    <rect x="35" y="5" width="5" height="10" fill="#1c3a2e" />
-                    <rect x="45" y="5" width="10" height="5" fill="#1c3a2e" />
-                    <rect x="60" y="10" width="5" height="5" fill="#1c3a2e" />
+                    <rect x="35" y="5" width="5" height="10" fill="#3a1c2e" />
+                    <rect x="45" y="5" width="10" height="5" fill="#3a1c2e" />
+                    <rect x="60" y="10" width="5" height="5" fill="#3a1c2e" />
                     
-                    <rect x="35" y="20" width="15" height="5" fill="#1c3a2e" />
-                    <rect x="55" y="20" width="5" height="10" fill="#1c3a2e" />
-                    <rect x="45" y="30" width="5" height="15" fill="#1c3a2e" />
+                    <rect x="35" y="20" width="15" height="5" fill="#3a1c2e" />
+                    <rect x="55" y="20" width="5" height="10" fill="#3a1c2e" />
+                    <rect x="45" y="30" width="5" height="15" fill="#3a1c2e" />
 
-                    <rect x="5" y="35" width="10" height="5" fill="#1c3a2e" />
-                    <rect x="20" y="40" width="5" height="10" fill="#1c3a2e" />
-                    <rect x="10" y="50" width="15" height="5" fill="#1c3a2e" />
+                    <rect x="5" y="35" width="10" height="5" fill="#3a1c2e" />
+                    <rect x="20" y="40" width="5" height="10" fill="#3a1c2e" />
+                    <rect x="10" y="50" width="15" height="5" fill="#3a1c2e" />
 
-                    <rect x="35" y="50" width="20" height="5" fill="#1c3a2e" />
-                    <rect x="40" y="60" width="10" height="10" fill="#1c3a2e" />
-                    <rect x="30" y="75" width="5" height="15" fill="#1c3a2e" />
+                    <rect x="35" y="50" width="20" height="5" fill="#3a1c2e" />
+                    <rect x="40" y="60" width="10" height="10" fill="#3a1c2e" />
+                    <rect x="30" y="75" width="5" height="15" fill="#3a1c2e" />
 
-                    <rect x="65" y="35" width="10" height="20" fill="#1c3a2e" />
-                    <rect x="80" y="40" width="15" height="5" fill="#1c3a2e" />
-                    <rect x="85" y="50" width="5" height="15" fill="#1c3a2e" />
+                    <rect x="65" y="35" width="10" height="20" fill="#3a1c2e" />
+                    <rect x="80" y="40" width="15" height="5" fill="#3a1c2e" />
+                    <rect x="85" y="50" width="5" height="15" fill="#3a1c2e" />
                     
-                    <rect x="60" y="60" width="15" height="5" fill="#1c3a2e" />
-                    <rect x="55" y="75" width="10" height="5" fill="#1c3a2e" />
-                    <rect x="65" y="85" width="5" height="10" fill="#1c3a2e" />
+                    <rect x="60" y="60" width="15" height="5" fill="#3a1c2e" />
+                    <rect x="55" y="75" width="10" height="5" fill="#3a1c2e" />
+                    <rect x="65" y="85" width="5" height="10" fill="#3a1c2e" />
 
                     {/* Central Gold Accent */}
                     <rect x="44" y="44" width="12" height="12" fill="#b9924f" rx="1" />
@@ -315,7 +315,7 @@ export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
                   </svg>
                 </div>
                 <div style={{ textAlign: "center" }}>
-                  <div style={{ fontSize: 13, color: "#1c3a2e", fontWeight: 600 }}>Scan QR using BHIM, GPAY, PhonePe or Paytm</div>
+                  <div style={{ fontSize: 13, color: "#3a1c2e", fontWeight: 600 }}>Scan QR using BHIM, GPAY, PhonePe or Paytm</div>
                   <div className="hms-mono" style={{ fontSize: 11, color: "#7c2d2d", marginTop: 4, fontWeight: 600 }}>
                     QR expires in: {formatTime(timeLeft)}
                   </div>
@@ -353,7 +353,7 @@ export default function PaymentModal({ amount, purpose, onClose, onSuccess }) {
                       }}
                     >
                       <span style={{ fontSize: 18 }}>{bank.logo}</span>
-                      <span style={{ fontSize: 12.5, fontWeight: 600, color: "#1c3a2e" }}>{bank.name}</span>
+                      <span style={{ fontSize: 12.5, fontWeight: 600, color: "#3a1c2e" }}>{bank.name}</span>
                     </div>
                   ))}
                 </div>
