@@ -30,7 +30,7 @@ export default function GlobalStyle() {
         cursor: pointer;
         transition: transform 0.12s ease, background 0.12s ease;
       }
-      .hms-btn:hover { background: #27121e; }
+      .hms-btn:hover { background: #142e23; }
       .hms-btn:active { transform: scale(0.97); }
       .hms-btn.ghost {
         background: transparent;
