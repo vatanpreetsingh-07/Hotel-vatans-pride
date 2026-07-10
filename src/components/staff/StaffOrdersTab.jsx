@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { SectionHeading } from "../shared/Shell";
 
 export default function StaffOrdersTab({ orders, advanceOrder }) {
@@ -13,7 +13,7 @@ export default function StaffOrdersTab({ orders, advanceOrder }) {
 
   const statusColors = {
     Received: "#7c2d2d",
-    Accepted: "#3a1c2e",
+    Accepted: "#1c3a2e",
     Preparing: "#b9924f",
     Prepared: "#d97706",
     Delivered: "#4c7a3f"

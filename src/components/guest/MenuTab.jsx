@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { MENU_ITEMS } from "../../data/seedData";
 import { SectionHeading } from "../shared/Shell";
 import PaymentModal from "../shared/PaymentModal";
@@ -144,7 +144,7 @@ export default function MenuTab({ addToOrder, cart, placeOrder, rooms, guest }) 
                   {orderOption === "dinein" && "Served at the Hotel Restaurant"}
                   {orderOption === "takeaway" && "Packaged for desk pickup"}
                   {" · "}
-                  <span style={{ fontWeight: 600, color: payMethod === "pay_now" ? "#b9924f" : "#3a1c2e" }}>
+                  <span style={{ fontWeight: 600, color: payMethod === "pay_now" ? "#b9924f" : "#1c3a2e" }}>
                     {payMethod === "pay_now" ? "Pay Now online" : `Charged to Room ${myRoom?.number}`}
                   </span>
                 </div>

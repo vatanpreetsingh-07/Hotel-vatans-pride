@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { EMPLOYEES } from "../data/seedData";
 
 /* ── OTP Helpers ─────────────────────────────────────────────────────────── */
@@ -38,17 +38,17 @@ function OTPNotice({ otp, target, type }) {
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
         <span style={{ fontSize: 16 }}>{type === "email" ? "📧" : "📱"}</span>
-        <span style={{ fontWeight: 700, color: "#3a1c2e" }}>
+        <span style={{ fontWeight: 700, color: "#1c3a2e" }}>
           Simulated {type === "email" ? "Email" : "SMS"} Delivery
         </span>
       </div>
       <div style={{ color: "#6b5f47", lineHeight: 1.5 }}>
-        OTP sent to <strong style={{ color: "#3a1c2e" }}>{masked}</strong>
+        OTP sent to <strong style={{ color: "#1c3a2e" }}>{masked}</strong>
       </div>
       <div style={{
         marginTop: 8,
         padding: "8px 12px",
-        background: "#3a1c2e",
+        background: "#1c3a2e",
         color: "#f4eee0",
         borderRadius: 4,
         fontFamily: "monospace",
@@ -267,7 +267,7 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
         borderBottom: active ? "2.5px solid #b9924f" : "2.5px solid transparent",
         borderRadius: 0, padding: "7px 4px",
         fontWeight: active ? 700 : 400,
-        color: active ? "#3a1c2e" : "#9c8862",
+        color: active ? "#1c3a2e" : "#9c8862",
         background: "transparent",
       }}
     >{label}</button>
@@ -279,8 +279,8 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
       className="hms-btn"
       style={{
         flex: 1, borderRadius: 0, border: "none",
-        background: portal === p ? "#3a1c2e" : "transparent",
-        color: portal === p ? "#f4eee0" : "#3a1c2e",
+        background: portal === p ? "#1c3a2e" : "transparent",
+        color: portal === p ? "#f4eee0" : "#1c3a2e",
       }}
     >{label}</button>
   );
@@ -324,7 +324,7 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <div className="hms-mono" style={{ fontSize: 11, letterSpacing: "0.25em", color: "#b9924f", marginBottom: 8 }}>EST. GUEST REGISTER</div>
-          <h1 className="hms-serif" style={{ fontSize: 34, fontWeight: 700, margin: 0, color: "#3a1c2e" }}>HOTEL VATAN'S PRIDE</h1>
+          <h1 className="hms-serif" style={{ fontSize: 34, fontWeight: 700, margin: 0, color: "#1c3a2e" }}>HOTEL VATAN'S PRIDE</h1>
           <div style={{ fontSize: 13, color: "#6b5f47", marginTop: 6 }}>Rooms, dining and service — under one roof</div>
         </div>
 
@@ -389,7 +389,7 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
               {/* ── signin_otp ── */}
               {step === "signin_otp" && (
                 <form key="so" onSubmit={handleSignInVerify}>
-                  <div style={{ marginBottom: 6, fontSize: 13, color: "#3a1c2e", fontWeight: 600 }}>Verify your identity</div>
+                  <div style={{ marginBottom: 6, fontSize: 13, color: "#1c3a2e", fontWeight: 600 }}>Verify your identity</div>
                   {backBtn("signin_form")}
                   <OTPNotice otp={generatedOTP} target={otpTarget} type={otpType} />
                   <OTPInput value={enteredOTP} onChange={setEnteredOTP} />
@@ -426,7 +426,7 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
               {/* ── signup_otp ── */}
               {step === "signup_otp" && (
                 <form key="suo" onSubmit={handleSignUpVerify}>
-                  <div style={{ marginBottom: 6, fontSize: 13, color: "#3a1c2e", fontWeight: 600 }}>Verify your email</div>
+                  <div style={{ marginBottom: 6, fontSize: 13, color: "#1c3a2e", fontWeight: 600 }}>Verify your email</div>
                   {backBtn("signup_form")}
                   <OTPNotice otp={generatedOTP} target={otpTarget} type={otpType} />
                   <OTPInput value={enteredOTP} onChange={setEnteredOTP} />
@@ -438,7 +438,7 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
               {/* ── forgot_contact ── */}
               {step === "forgot_contact" && (
                 <form key="fc" onSubmit={handleForgotRequest}>
-                  <div style={{ marginBottom: 8, fontSize: 13.5, color: "#3a1c2e", fontWeight: 700 }}>🔑 Reset Your Password</div>
+                  <div style={{ marginBottom: 8, fontSize: 13.5, color: "#1c3a2e", fontWeight: 700 }}>🔑 Reset Your Password</div>
                   <div style={{ fontSize: 12.5, color: "#6b5f47", marginBottom: 16, lineHeight: 1.5 }}>
                     Enter the email or phone number registered with your account. We'll send you a one-time verification code.
                   </div>
@@ -454,7 +454,7 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
               {/* ── forgot_otp ── */}
               {step === "forgot_otp" && (
                 <form key="fo" onSubmit={handleForgotVerify}>
-                  <div style={{ marginBottom: 8, fontSize: 13.5, color: "#3a1c2e", fontWeight: 700 }}>🔑 Verify Reset OTP</div>
+                  <div style={{ marginBottom: 8, fontSize: 13.5, color: "#1c3a2e", fontWeight: 700 }}>🔑 Verify Reset OTP</div>
                   {backBtn("forgot_contact")}
                   <OTPNotice otp={generatedOTP} target={otpTarget} type={otpType} />
                   <OTPInput value={enteredOTP} onChange={setEnteredOTP} />
@@ -466,7 +466,7 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
               {/* ── forgot_newpass ── */}
               {step === "forgot_newpass" && (
                 <form key="fnp" onSubmit={handleForgotSetPass}>
-                  <div style={{ marginBottom: 8, fontSize: 13.5, color: "#3a1c2e", fontWeight: 700 }}>🔒 Set New Password</div>
+                  <div style={{ marginBottom: 8, fontSize: 13.5, color: "#1c3a2e", fontWeight: 700 }}>🔒 Set New Password</div>
                   <div style={{ fontSize: 12.5, color: "#4c7a3f", background: "#eaf1e3", border: "1px solid #4c7a3f", borderRadius: 4, padding: "8px 10px", marginBottom: 16 }}>
                     ✓ Identity verified. Please set a new password for your account.
                   </div>

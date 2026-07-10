@@ -1,9 +1,9 @@
-﻿import React from "react";
+import React from "react";
 
 export function Shell({ title, subtitle, tabs, active, onTab, onLogout, children }) {
   return (
     <div className="hms" style={{ display: "flex" }}>
-      <div style={{ width: 220, minHeight: "100vh", background: "#3a1c2e", padding: "26px 16px", display: "flex", flexDirection: "column" }}>
+      <div style={{ width: 220, minHeight: "100vh", background: "#1c3a2e", padding: "26px 16px", display: "flex", flexDirection: "column" }}>
         <div style={{ marginBottom: 30 }}>
           <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "#b9924f" }}>HOTEL VATAN'S PRIDE</div>
           <div className="hms-serif" style={{ color: "#f4eee0", fontSize: 20, fontWeight: 600 }}>{title}</div>
@@ -40,7 +40,7 @@ export function SectionHeading({ eyebrow, title, desc }) {
   return (
     <div style={{ marginBottom: 22 }}>
       <div className="hms-mono" style={{ fontSize: 11, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 4 }}>{eyebrow}</div>
-      <h2 className="hms-serif" style={{ fontSize: 26, margin: 0, color: "#3a1c2e" }}>{title}</h2>
+      <h2 className="hms-serif" style={{ fontSize: 26, margin: 0, color: "#1c3a2e" }}>{title}</h2>
       {desc && <div style={{ fontSize: 13, color: "#6b5f47", marginTop: 6 }}>{desc}</div>}
     </div>
   );

@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 
 export default function IntroScreen({ onEnter }) {
   return (
@@ -8,7 +8,7 @@ export default function IntroScreen({ onEnter }) {
         position: "sticky",
         top: 0,
         zIndex: 100,
-        backgroundColor: "#3a1c2e",
+        backgroundColor: "#1c3a2e",
         padding: "16px 24px",
         display: "flex",
         justifyContent: "space-between",
@@ -67,7 +67,7 @@ export default function IntroScreen({ onEnter }) {
               <div className="hms-mono" style={{ fontSize: 11, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 6 }}>
                 LEGACY OF HOSPITALITY
               </div>
-              <h2 className="hms-serif" style={{ fontSize: 32, color: "#3a1c2e", margin: 0 }}>
+              <h2 className="hms-serif" style={{ fontSize: 32, color: "#1c3a2e", margin: 0 }}>
                 About the Hotel
               </h2>
               <div className="hms-divider" style={{ margin: "16px 0" }}></div>
@@ -88,7 +88,7 @@ export default function IntroScreen({ onEnter }) {
               padding: 20,
               marginTop: 10
             }}>
-              <h4 className="hms-serif" style={{ fontSize: 18, color: "#3a1c2e", margin: "0 0 10px 0" }}>
+              <h4 className="hms-serif" style={{ fontSize: 18, color: "#1c3a2e", margin: "0 0 10px 0" }}>
                 Our Address
               </h4>
               <p style={{ color: "#6b5f47", fontSize: 14, margin: "0 0 4px 0" }}>
@@ -102,7 +102,7 @@ export default function IntroScreen({ onEnter }) {
 
           {/* Right Column: Owner Profile Card */}
           <div style={{
-            background: "#3a1c2e",
+            background: "#1c3a2e",
             color: "#f4eee0",
             borderRadius: 8,
             padding: 36,
@@ -212,7 +212,7 @@ export default function IntroScreen({ onEnter }) {
           }}>
             {/* Gallery Card 1: Rooms */}
             <div className="hms-card" style={{
-              background: "#3a1c2e",
+              background: "#1c3a2e",
               border: "1px solid #553a48",
               padding: 0,
               overflow: "hidden",
@@ -241,7 +241,7 @@ export default function IntroScreen({ onEnter }) {
 
             {/* Gallery Card 2: Cafe */}
             <div className="hms-card" style={{
-              background: "#3a1c2e",
+              background: "#1c3a2e",
               border: "1px solid #553a48",
               padding: 0,
               overflow: "hidden",
@@ -270,7 +270,7 @@ export default function IntroScreen({ onEnter }) {
 
             {/* Gallery Card 3: Dining */}
             <div className="hms-card" style={{
-              background: "#3a1c2e",
+              background: "#1c3a2e",
               border: "1px solid #553a48",
               padding: 0,
               overflow: "hidden",
@@ -302,7 +302,7 @@ export default function IntroScreen({ onEnter }) {
 
       {/* Footer CTA */}
       <footer style={{
-        backgroundColor: "#3a1c2e",
+        backgroundColor: "#1c3a2e",
         borderTop: "1px solid #553a48",
         padding: "40px 24px",
         textAlign: "center",

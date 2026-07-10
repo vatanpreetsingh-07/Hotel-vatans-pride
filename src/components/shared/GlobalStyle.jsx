@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 
 export default function GlobalStyle() {
   return (
@@ -24,8 +24,8 @@ export default function GlobalStyle() {
         text-transform: uppercase;
         padding: 10px 18px;
         border-radius: 3px;
-        border: 1px solid #3a1c2e;
-        background: #3a1c2e;
+        border: 1px solid #1c3a2e;
+        background: #1c3a2e;
         color: #f4eee0;
         cursor: pointer;
         transition: transform 0.12s ease, background 0.12s ease;
@@ -34,7 +34,7 @@ export default function GlobalStyle() {
       .hms-btn:active { transform: scale(0.97); }
       .hms-btn.ghost {
         background: transparent;
-        color: #3a1c2e;
+        color: #1c3a2e;
       }
       .hms-btn.ghost:hover { background: #e9dfc4; }
       .hms-btn.brass {
