@@ -6,7 +6,7 @@ import StarRow from "../shared/StarRow";
 export default function StaffRatingsTab({ employeeRatings }) {
   return (
     <div>
-      <SectionHeading eyebrow="Results" title="Staff ratings" desc="Average score and recent comments per team member." />
+      <SectionHeading eyebrow="Results" title="Support team ratings" desc="Average customer scores and comments per support team member." />
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 16 }}>
         {EMPLOYEES.map((emp) => {
           const mine = employeeRatings.filter((r) => r.employeeId === emp.id);

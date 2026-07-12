@@ -9,15 +9,15 @@ import RateHotelTab from "./RateHotelTab";
 export default function GuestApp({ guest, onLogout, notify, state, actions }) {
   const [tab, setTab] = useState("menu");
   const tabs = [
-    { key: "menu", label: "Menu & order" },
-    { key: "rooms", label: "Room booking" },
-    { key: "activity", label: "My activity" },
-    { key: "rateStaff", label: "Rate staff" },
-    { key: "rateHotel", label: "Rate hotel" },
+    { key: "menu", label: "Design & Shop" },
+    { key: "rooms", label: "Limited Drops" },
+    { key: "activity", label: "My Custom Orders" },
+    { key: "rateStaff", label: "Rate Support" },
+    { key: "rateHotel", label: "Rate 2V RETAILS" },
   ];
 
   return (
-    <Shell title="Guest desk" subtitle={guest.name} tabs={tabs} active={tab} onTab={setTab} onLogout={onLogout}>
+    <Shell title="Customer desk" subtitle={guest.name} tabs={tabs} active={tab} onTab={setTab} onLogout={onLogout}>
       {tab === "menu" && (
         <MenuTab
           rooms={state.rooms}

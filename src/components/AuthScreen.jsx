@@ -323,9 +323,9 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
 
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <div className="hms-mono" style={{ fontSize: 11, letterSpacing: "0.25em", color: "#b9924f", marginBottom: 8 }}>EST. GUEST REGISTER</div>
-          <h1 className="hms-serif" style={{ fontSize: 34, fontWeight: 700, margin: 0, color: "#1c3a2e" }}>HOTEL VATAN'S PRIDE</h1>
-          <div style={{ fontSize: 13, color: "#6b5f47", marginTop: 6 }}>Rooms, dining and service — under one roof</div>
+          <div className="hms-mono" style={{ fontSize: 11, letterSpacing: "0.25em", color: "#b9924f", marginBottom: 8 }}>EST. CUSTOMER PORTAL</div>
+          <h1 className="hms-serif" style={{ fontSize: 34, fontWeight: 700, margin: 0, color: "#1c3a2e" }}>2V RETAILS</h1>
+          <div style={{ fontSize: 13, color: "#6b5f47", marginTop: 6 }}>Premium custom name t-shirts and exclusive apparel</div>
         </div>
 
         {/* Portal Toggle */}
@@ -492,7 +492,7 @@ export default function AuthScreen({ users, onSignUp, onSignIn, onResetPassword,
         </div>
 
         <div style={{ textAlign: "center", marginTop: 18, fontSize: 11.5, color: "#9c8862" }}>
-          By continuing, you agree to Hotel Vatan's Pride terms &amp; conditions.
+          By continuing, you agree to 2V RETAILS terms &amp; conditions.
         </div>
       </div>
     </div>

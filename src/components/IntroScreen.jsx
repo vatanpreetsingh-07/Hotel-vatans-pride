@@ -16,10 +16,10 @@ export default function IntroScreen({ onEnter }) {
         boxShadow: "0 2px 10px rgba(0,0,0,0.15)"
       }}>
         <div className="hms-mono" style={{ fontSize: 13, letterSpacing: "0.25em", color: "#b9924f", fontWeight: 600 }}>
-          HOTEL VATAN'S PRIDE
+          2V RETAILS
         </div>
         <button className="hms-btn brass" onClick={onEnter} style={{ fontSize: 12, padding: "8px 16px" }}>
-          Enter Portal
+          Enter Studio
         </button>
       </header>
 
@@ -29,7 +29,7 @@ export default function IntroScreen({ onEnter }) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        backgroundImage: "linear-gradient(rgba(28, 58, 46, 0.8), rgba(28, 58, 46, 0.85)), url('/hotel.png')",
+        backgroundImage: "linear-gradient(rgba(28, 58, 46, 0.8), rgba(28, 58, 46, 0.85)), url('https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         height: "65vh",
@@ -41,14 +41,14 @@ export default function IntroScreen({ onEnter }) {
           WELCOME TO
         </div>
         <h1 className="hms-serif" style={{ fontSize: "clamp(32px, 5vw, 64px)", margin: 0, fontWeight: 700, letterSpacing: "0.02em" }}>
-          HOTEL VATAN'S PRIDE
+          2V RETAILS
         </h1>
         <p className="hms-mono" style={{ fontSize: "clamp(12px, 2vw, 16px)", color: "#b8a8b4", letterSpacing: "0.15em", marginTop: 12 }}>
           Safidon, Jind, Haryana
         </p>
         <div style={{ marginTop: 24 }}>
           <button className="hms-btn brass" onClick={onEnter} style={{ padding: "14px 28px", fontSize: 13 }}>
-            Book Now & Explore Portal
+            Design & Shop Custom Tees
           </button>
         </div>
       </section>
@@ -65,20 +65,20 @@ export default function IntroScreen({ onEnter }) {
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <div>
               <div className="hms-mono" style={{ fontSize: 11, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 6 }}>
-                LEGACY OF HOSPITALITY
+                LEGACY OF QUALITY & PRINTS
               </div>
               <h2 className="hms-serif" style={{ fontSize: 32, color: "#1c3a2e", margin: 0 }}>
-                About the Hotel
+                About the Studio
               </h2>
               <div className="hms-divider" style={{ margin: "16px 0" }}></div>
             </div>
             
             <p style={{ color: "#4f4534", fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              HOTEL VATAN'S PRIDE stands as Safidon's premier luxury destination, blending modern class with warmth and exceptional hospitality. Designed for both leisure travelers and business professionals, we deliver an elite experience under one roof.
+              2V RETAILS stands as Safidon's premier custom apparel destination, blending modern class, premium fabric choice, and exceptional custom-print craftsmanship. We deliver an elite personalized wardrobe experience under one roof.
             </p>
             
             <p style={{ color: "#4f4534", fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              Our guest accommodation options boast state-of-the-art designs, unmatched comfort, and a dedicated staff force prepared to look after your every request. Enjoy our on-site culinary dining or take advantage of our smart digital room booking and dining assistant.
+              Our bespoke t-shirt and hoodie collections boast state-of-the-art designs, unmatched comfort, and a dedicated team prepared to craft your orders to absolute perfection. Create customized name prints dynamically using our smart interactive preview tools.
             </p>
 
             <div style={{
@@ -89,13 +89,13 @@ export default function IntroScreen({ onEnter }) {
               marginTop: 10
             }}>
               <h4 className="hms-serif" style={{ fontSize: 18, color: "#1c3a2e", margin: "0 0 10px 0" }}>
-                Our Address
+                Our Studio Address
               </h4>
               <p style={{ color: "#6b5f47", fontSize: 14, margin: "0 0 4px 0" }}>
                 📍 Safidon, Jind, Haryana, India
               </p>
               <p style={{ color: "#6b5f47", fontSize: 13, margin: 0 }}>
-                Located at the heart of Haryana, easily accessible via regional transport routes.
+                Located in the heart of Haryana, easily accessible for direct custom order collections and regional shipping.
               </p>
             </div>
           </div>
@@ -113,7 +113,7 @@ export default function IntroScreen({ onEnter }) {
             <div style={{ position: "relative", display: "inline-block", marginBottom: 20 }}>
               <img
                 src="/owner.png"
-                alt="Vatan - Hotel Owner"
+                alt="Vatan - Owner & Founder"
                 style={{
                   width: 170,
                   height: 170,
@@ -186,7 +186,7 @@ export default function IntroScreen({ onEnter }) {
             }}></div>
             
             <p style={{ color: "#b8a8b4", fontSize: 13.5, lineHeight: 1.6, fontStyle: "italic", margin: 0 }}>
-              "Welcome to HOTEL VATAN'S PRIDE. Our vision was to create a landmark of fine stays, premium dining, and boutique room service in Safidon. We guarantee a level of luxury and personalized attention that makes every guest feel like royalty. Thank you for choosing us."
+              "Welcome to 2V RETAILS. Our vision was to create a landmark of premium custom t-shirts, personalized hoodies, and limited designer collection drops in Safidon. We guarantee a level of print luxury and personalized attention that makes every customer stand out. Thank you for choosing us."
             </p>
           </div>
         </div>
@@ -201,7 +201,7 @@ export default function IntroScreen({ onEnter }) {
               EXPLORE OUR SERVICES
             </div>
             <h2 className="hms-serif" style={{ fontSize: 36, margin: 0 }}>
-              Bespoke Spaces & Cuisines
+              Bespoke Fits & High-Definition Prints
             </h2>
           </div>
 
@@ -210,7 +210,7 @@ export default function IntroScreen({ onEnter }) {
             gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
             gap: 24
           }}>
-            {/* Gallery Card 1: Rooms */}
+            {/* Gallery Card 1: Custom Tees */}
             <div className="hms-card" style={{
               background: "#1c3a2e",
               border: "1px solid #553a48",
@@ -222,8 +222,8 @@ export default function IntroScreen({ onEnter }) {
             }}>
               <div style={{ height: 200, overflow: "hidden" }}>
                 <img
-                  src="/room.png"
-                  alt="Luxury Suite"
+                  src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=400&q=80"
+                  alt="Custom Name Tees"
                   style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.3s ease" }}
                   onMouseOver={(e) => e.currentTarget.style.transform = "scale(1.05)"}
                   onMouseOut={(e) => e.currentTarget.style.transform = "scale(1)"}
@@ -231,15 +231,15 @@ export default function IntroScreen({ onEnter }) {
               </div>
               <div style={{ padding: 22, display: "flex", flexDirection: "column", flex: 1 }}>
                 <h3 className="hms-serif" style={{ fontSize: 20, color: "#fff", margin: "0 0 8px 0" }}>
-                  Boutique Suites
+                  Custom Name Tees
                 </h3>
                 <p style={{ color: "#b8a8b4", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
-                  Beautifully designed guest chambers complete with luxury bedding, high-speed Wi-Fi, intelligent digital assistants, and round-the-clock room service.
+                  Beautifully designed guest and corporate t-shirts complete with custom high-definition text printing, high-grade organic cotton, and smart sizing.
                 </p>
               </div>
             </div>
 
-            {/* Gallery Card 2: Cafe */}
+            {/* Gallery Card 2: Hoodies */}
             <div className="hms-card" style={{
               background: "#1c3a2e",
               border: "1px solid #553a48",
@@ -251,8 +251,8 @@ export default function IntroScreen({ onEnter }) {
             }}>
               <div style={{ height: 200, overflow: "hidden" }}>
                 <img
-                  src="/cafe.png"
-                  alt="Cozy Cafe"
+                  src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=80"
+                  alt="Premium Hoodies"
                   style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.3s ease" }}
                   onMouseOver={(e) => e.currentTarget.style.transform = "scale(1.05)"}
                   onMouseOut={(e) => e.currentTarget.style.transform = "scale(1)"}
@@ -260,15 +260,15 @@ export default function IntroScreen({ onEnter }) {
               </div>
               <div style={{ padding: 22, display: "flex", flexDirection: "column", flex: 1 }}>
                 <h3 className="hms-serif" style={{ fontSize: 20, color: "#fff", margin: "0 0 8px 0" }}>
-                  Pride Cafe & Lounge
+                  Cozy Hoodies & Sweats
                 </h3>
                 <p style={{ color: "#b8a8b4", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
-                  Relax and unwind in our cozy ambient lounge. Ideal for high teas, business sessions, and quick gourmet treats brewed to absolute perfection.
+                  Relax in premium warmth with our fleece collection. Ideal for personalized street wear and customized team outfits brewed to absolute perfection.
                 </p>
               </div>
             </div>
 
-            {/* Gallery Card 3: Dining */}
+            {/* Gallery Card 3: Drops */}
             <div className="hms-card" style={{
               background: "#1c3a2e",
               border: "1px solid #553a48",
@@ -280,8 +280,8 @@ export default function IntroScreen({ onEnter }) {
             }}>
               <div style={{ height: 200, overflow: "hidden" }}>
                 <img
-                  src="/dish.png"
-                  alt="Gourmet Dining"
+                  src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=400&q=80"
+                  alt="Limited Drops"
                   style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.3s ease" }}
                   onMouseOver={(e) => e.currentTarget.style.transform = "scale(1.05)"}
                   onMouseOut={(e) => e.currentTarget.style.transform = "scale(1)"}
@@ -289,10 +289,10 @@ export default function IntroScreen({ onEnter }) {
               </div>
               <div style={{ padding: 22, display: "flex", flexDirection: "column", flex: 1 }}>
                 <h3 className="hms-serif" style={{ fontSize: 20, color: "#fff", margin: "0 0 8px 0" }}>
-                  Gourmet Kitchen
+                  Limited Edition Drops
                 </h3>
                 <p style={{ color: "#b8a8b4", fontSize: 13, lineHeight: 1.6, margin: 0, flex: 1 }}>
-                  Delight your taste buds with our signature cuisines. Crafted by master chefs using local fresh produce to bring authentic flavor right to your plate.
+                  Secure rare designs with our serial number reservation drops. Each design is limited and numbered to maintain high value and exclusivity.
                 </p>
               </div>
             </div>
@@ -309,13 +309,13 @@ export default function IntroScreen({ onEnter }) {
         color: "#b8a8b4"
       }}>
         <h3 className="hms-serif" style={{ fontSize: 24, color: "#f4eee0", margin: "0 0 12px 0" }}>
-          Ready to experience HOTEL VATAN'S PRIDE?
+          Ready to experience 2V RETAILS?
         </h3>
         <p style={{ fontSize: 14, margin: "0 0 24px 0", color: "#b8a8b4" }}>
-          Explore room booking and order gourmet meals directly through our digital management system.
+          Design your custom tees and hoodies, or reserve limited edition drops directly through our digital portal.
         </p>
         <button className="hms-btn brass" onClick={onEnter} style={{ padding: "12px 28px" }}>
-          Enter Portal Now
+          Enter Studio Portal Now
         </button>
         
         <div className="hms-divider" style={{ maxWidth: 400, margin: "24px auto", borderColor: "#553a48" }}></div>

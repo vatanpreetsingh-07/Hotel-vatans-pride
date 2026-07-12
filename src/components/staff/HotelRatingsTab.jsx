@@ -8,7 +8,7 @@ export default function HotelRatingsTab({ hotelRatings }) {
   const max = Math.max(1, ...dist);
   return (
     <div>
-      <SectionHeading eyebrow="Results" title="Hotel ratings" desc="Overall guest satisfaction across every stay." />
+      <SectionHeading eyebrow="Results" title="Store reviews" desc="Overall customer satisfaction across every custom order." />
       <div style={{ display: "grid", gridTemplateColumns: "260px 1fr", gap: 24 }}>
         <div className="hms-card" style={{ textAlign: "center" }}>
           <div className="hms-mono" style={{ fontSize: 40, fontWeight: 600 }}>{avg ? avg.toFixed(1) : "—"}</div>

@@ -5,7 +5,7 @@ export function Shell({ title, subtitle, tabs, active, onTab, onLogout, children
     <div className="hms" style={{ display: "flex" }}>
       <div style={{ width: 220, minHeight: "100vh", background: "#1c3a2e", padding: "26px 16px", display: "flex", flexDirection: "column" }}>
         <div style={{ marginBottom: 30 }}>
-          <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "#b9924f" }}>HOTEL VATAN'S PRIDE</div>
+          <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "#b9924f" }}>2V RETAILS</div>
           <div className="hms-serif" style={{ color: "#f4eee0", fontSize: 20, fontWeight: 600 }}>{title}</div>
           <div style={{ color: "#b8a8b4", fontSize: 12, marginTop: 4 }}>{subtitle}</div>
         </div>

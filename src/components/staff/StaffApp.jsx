@@ -10,15 +10,15 @@ import RecordsTab from "./RecordsTab";
 export default function StaffApp({ employee, onLogout, state, actions }) {
   const [tab, setTab] = useState("orders");
   const tabs = [
-    { key: "orders", label: "Orders" },
-    { key: "checkinout", label: "Check-In / Out" },
-    { key: "rooms", label: "Room status" },
-    { key: "records", label: "📒 Records" },
-    { key: "staffRatings", label: "Staff ratings" },
-    { key: "hotelRatings", label: "Hotel ratings" },
+    { key: "orders", label: "Design Orders Queue" },
+    { key: "checkinout", label: "Fulfillment & Ship" },
+    { key: "rooms", label: "Drop Allocation Status" },
+    { key: "records", label: "📒 Studio Ledger" },
+    { key: "staffRatings", label: "Support Ratings" },
+    { key: "hotelRatings", label: "Store Reviews" },
   ];
   return (
-    <Shell title="Staff desk" subtitle={`${employee.name} · ${employee.role}`} tabs={tabs} active={tab} onTab={setTab} onLogout={onLogout}>
+    <Shell title="Fulfillment desk" subtitle={`${employee.name} · ${employee.role}`} tabs={tabs} active={tab} onTab={setTab} onLogout={onLogout}>
       {tab === "orders" && <StaffOrdersTab orders={state.orders} advanceOrder={actions.advanceOrder} />}
       {tab === "checkinout" && (
         <CheckInOutTab

@@ -38,14 +38,14 @@ export default function GlobalStyle() {
       }
       .hms-btn.ghost:hover { background: #e9dfc4; }
       .hms-btn.brass {
-        background: #b9924f;
-        border-color: #b9924f;
+        background: #6b2020ff;
+        border-color: #791a1aff;
         color: #241f1a;
       }
       .hms-btn.brass:hover { background: #a67f3d; }
       .hms-btn.wine {
-        background: #7c2d2d;
-        border-color: #7c2d2d;
+        background: #1c3a2e;
+        border-color: #2d7c39ff;
         color: #f4eee0;
       }
       .hms-btn:disabled { opacity: 0.4; cursor: not-allowed; }

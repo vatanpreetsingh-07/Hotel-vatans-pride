@@ -35,7 +35,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
     const nights = Math.max(1, Math.ceil(diff / (1000 * 60 * 60 * 24)));
     const roomTotal = nights * room.rate;
 
-    // Filter orders charged to this room after the check-in time
+    // Filter orders linked to this slot after allocation time
     const roomOrders = orders ? orders.filter((o) => 
       o.roomNumber === room.number && 
       o.guestName && o.guestName.includes("Charged to Room") &&
@@ -62,11 +62,11 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
   function handleCheckIn(e) {
     e.preventDefault();
     setFormError("");
-    if (!guestName.trim()) { setFormError("Guest name is required."); return; }
+    if (!guestName.trim()) { setFormError("Customer name is required."); return; }
     if (!phone.trim() || phone.length < 10) { setFormError("Enter a valid 10-digit phone number."); return; }
-    if (!roomNo) { setFormError("Please select a room."); return; }
-    if (!checkIn) { setFormError("Check-in date is required."); return; }
-    if (!checkOut || checkOut <= checkIn) { setFormError("Check-out must be after check-in date."); return; }
+    if (!roomNo) { setFormError("Please select a drop slot."); return; }
+    if (!checkIn) { setFormError("Allocation start date is required."); return; }
+    if (!checkOut || checkOut <= checkIn) { setFormError("Shipment date must be after allocation date."); return; }
 
     checkInGuest({
       guestName: guestName.trim(),
@@ -104,27 +104,27 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
   return (
     <div>
       <SectionHeading
-        eyebrow="Front Desk Operations"
-        title="Check-In / Check-Out"
-        desc={`${bookedRooms.length} guests currently staying · ${availableRooms.length} rooms available`}
+        eyebrow="Fulfillment & Ship Operations"
+        title="Assign Drop Slots & Ship"
+        desc={`${bookedRooms.length} slots allocated · ${availableRooms.length} slots available`}
       />
 
       {/* Section toggles */}
       <div style={{ display: "flex", borderBottom: "1px solid #ddd1ae", marginBottom: 28, gap: 0 }}>
-        {[["checkin", "Check-In"], ["checkout", "Check-Out"], ["log", "Activity Log"]].map(([key, label]) => (
+        {[["checkin", "Allocate Drop Slot"], ["checkout", "Fulfill & Ship"], ["log", "Dispatch Log"]].map(([key, label]) => (
           <button key={key} style={sectionBtnStyle(key)} onClick={() => setActiveSection(key)}>
             {label}
           </button>
         ))}
       </div>
 
-      {/* ── CHECK-IN FORM ── */}
+      {/* ── ALLOCATE DROP SLOT FORM ── */}
       {activeSection === "checkin" && (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, alignItems: "start" }}>
           {/* Form */}
           <form onSubmit={handleCheckIn}>
             <h3 className="hms-serif" style={{ fontSize: 20, color: "#1c3a2e", margin: "0 0 20px 0" }}>
-              New Guest Check-In
+              Allocate Custom Drop Slot
             </h3>
 
             {formError && (
@@ -135,7 +135,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
 
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div>
-                <label className="hms-label">Guest Full Name *</label>
+                <label className="hms-label">Customer Full Name *</label>
                 <input className="hms-input" value={guestName} onChange={(e) => setGuestName(e.target.value)} placeholder="e.g. Rajesh Kumar" />
               </div>
               <div>
@@ -144,33 +144,33 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
               </div>
               <div>
                 <label className="hms-label">ID Proof (Aadhaar / PAN / Passport)</label>
-                <input className="hms-input" value={idProof} onChange={(e) => setIdProof(e.target.value)} placeholder="ID number or type" />
+                <input className="hms-input" value={idProof} onChange={(e) => setIdProof(e.target.value)} placeholder="ID number or verification detail" />
               </div>
               <div>
-                <label className="hms-label">Assign Room *</label>
+                <label className="hms-label">Assign Drop Serial Slot *</label>
                 <select className="hms-select" value={roomNo} onChange={(e) => setRoomNo(e.target.value)}>
-                  <option value="">— Select available room —</option>
+                  <option value="">— Select available slot —</option>
                   {availableRooms.map((r) => (
                     <option key={r.number} value={r.number}>
-                      Room {r.number} — {r.type} · ₹{r.rate}/night (Floor {r.floor})
+                      Serial #{r.number} — {r.type} Series · ₹{r.rate} Deposit (Floor {r.floor})
                     </option>
                   ))}
                 </select>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <div>
-                  <label className="hms-label">Check-In Date *</label>
+                  <label className="hms-label">Allocation Date *</label>
                   <input className="hms-input" type="date" value={checkIn} min={today()} onChange={(e) => setCheckIn(e.target.value)} />
                 </div>
                 <div>
-                  <label className="hms-label">Check-Out Date *</label>
+                  <label className="hms-label">Estimated Ship Date *</label>
                   <input className="hms-input" type="date" value={checkOut} min={checkIn || today()} onChange={(e) => setCheckOut(e.target.value)} />
                 </div>
               </div>
             </div>
 
             <button className="hms-btn brass" type="submit" style={{ width: "100%", marginTop: 22 }}>
-              Confirm Check-In
+              Confirm Slot Allocation
             </button>
           </form>
 
@@ -178,21 +178,21 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             {/* Bill preview */}
             <div className="hms-card" style={{ borderColor: "#b9924f50", background: "#fffdf7" }}>
-              <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 10 }}>RESERVATION PREVIEW</div>
+              <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 10 }}>DROP ALLOCATION PREVIEW</div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <span style={{ color: "#6b5f47", fontSize: 13 }}>Guest</span>
+                <span style={{ color: "#6b5f47", fontSize: 13 }}>Customer</span>
                 <span style={{ fontSize: 13, fontWeight: 600 }}>{guestName || "—"}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <span style={{ color: "#6b5f47", fontSize: 13 }}>Room</span>
-                <span style={{ fontSize: 13, fontWeight: 600 }}>{selectedRoom ? `${selectedRoom.number} (${selectedRoom.type})` : "—"}</span>
+                <span style={{ color: "#6b5f47", fontSize: 13 }}>Drop Slot</span>
+                <span style={{ fontSize: 13, fontWeight: 600 }}>{selectedRoom ? `#${selectedRoom.number} (${selectedRoom.type} Series)` : "—"}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <span style={{ color: "#6b5f47", fontSize: 13 }}>Rate</span>
-                <span style={{ fontSize: 13, fontWeight: 600 }}>{selectedRoom ? `₹${selectedRoom.rate}/night` : "—"}</span>
+                <span style={{ color: "#6b5f47", fontSize: 13 }}>Slot Rate</span>
+                <span style={{ fontSize: 13, fontWeight: 600 }}>{selectedRoom ? `₹${selectedRoom.rate}` : "—"}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <span style={{ color: "#6b5f47", fontSize: 13 }}>Nights</span>
+                <span style={{ color: "#6b5f47", fontSize: 13 }}>Multiplier (Days)</span>
                 <span style={{ fontSize: 13, fontWeight: 600 }}>{nights > 0 ? nights : "—"}</span>
               </div>
               <div style={{ borderTop: "1px dashed #cabf9d", marginTop: 10, paddingTop: 10, display: "flex", justifyContent: "space-between" }}>
@@ -203,21 +203,21 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
               </div>
             </div>
 
-            {/* Room availability summary */}
+            {/* Drop stock summary */}
             <div className="hms-card">
-              <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 12 }}>ROOM AVAILABILITY</div>
+              <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "#b9924f", marginBottom: 12 }}>DROP SLOT STOCK SUMMARY</div>
               {Object.entries(ROOM_TYPES).map(([type, { rate }]) => {
                 const total = rooms.filter((r) => r.type === type).length;
                 const free = rooms.filter((r) => r.type === type && r.status === "empty").length;
                 return (
                   <div key={type} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                     <div>
-                      <div style={{ fontWeight: 600, fontSize: 13 }}>{type}</div>
-                      <div style={{ fontSize: 11, color: "#6b5f47" }}>₹{rate}/night</div>
+                      <div style={{ fontWeight: 600, fontSize: 13 }}>{type} Series</div>
+                      <div style={{ fontSize: 11, color: "#6b5f47" }}>₹{rate} (Slot rate)</div>
                     </div>
                     <div style={{ textAlign: "right" }}>
                       <div style={{ fontSize: 13, fontWeight: 600, color: free > 0 ? "#4c7a3f" : "#7c2d2d" }}>
-                        {free}/{total} available
+                        {free}/{total} slots free
                       </div>
                     </div>
                   </div>
@@ -228,16 +228,16 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
         </div>
       )}
 
-      {/* ── CHECK-OUT PANEL ── */}
+      {/* ── FULFILL & SHIP PANEL ── */}
       {activeSection === "checkout" && (
         <div>
           <h3 className="hms-serif" style={{ fontSize: 20, color: "#1c3a2e", margin: "0 0 20px 0" }}>
-            Current Guests — Check-Out
+            Allocated Drop Slots — Settle & Ship
           </h3>
           {bookedRooms.length === 0 ? (
             <div className="hms-card" style={{ textAlign: "center", color: "#6b5f47", padding: 40 }}>
-              <div style={{ fontSize: 32, marginBottom: 12 }}>🏨</div>
-              <p style={{ margin: 0 }}>No guests are currently checked in.</p>
+              <div style={{ fontSize: 32, marginBottom: 12 }}>📦</div>
+              <p style={{ margin: 0 }}>No drop slots are currently allocated.</p>
             </div>
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 20 }}>
@@ -246,13 +246,13 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                 const logEntry = checkInLog.find((l) => l.roomNumber === room.number && l.type === "checkin");
                 return (
                   <div key={room.number} className="hms-card" style={{ border: "1px solid #b9924f50", display: "flex", flexDirection: "column", gap: 0 }}>
-                    {/* Room header */}
+                    {/* Slot header */}
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
                       <div>
                         <div className="hms-mono" style={{ fontSize: 22, fontWeight: 700, color: "#1c3a2e" }}>
-                          {room.number}
+                          #{room.number}
                         </div>
-                        <div style={{ fontSize: 12, color: "#6b5f47" }}>{room.type} · Floor {room.floor}</div>
+                        <div style={{ fontSize: 12, color: "#6b5f47" }}>{room.type} Series · Floor {room.floor}</div>
                       </div>
                       <div style={{
                         background: "#f5e6e0",
@@ -264,13 +264,13 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                         padding: "3px 8px",
                         borderRadius: 3
                       }}>
-                        Occupied
+                        Allocated
                       </div>
                     </div>
 
                     <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14 }}>
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ fontSize: 12, color: "#6b5f47" }}>Guest</span>
+                        <span style={{ fontSize: 12, color: "#6b5f47" }}>Customer</span>
                         <span style={{ fontSize: 13, fontWeight: 600 }}>{room.guest}</span>
                       </div>
                       {logEntry && (
@@ -280,11 +280,11 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                             <span style={{ fontSize: 12 }}>{logEntry.phone || "—"}</span>
                           </div>
                           <div style={{ display: "flex", justifyContent: "space-between" }}>
-                            <span style={{ fontSize: 12, color: "#6b5f47" }}>Checked In</span>
+                            <span style={{ fontSize: 12, color: "#6b5f47" }}>Allocated On</span>
                             <span style={{ fontSize: 12 }}>{logEntry.checkInDate}</span>
                           </div>
                           <div style={{ display: "flex", justifyContent: "space-between" }}>
-                            <span style={{ fontSize: 12, color: "#6b5f47" }}>Expected Out</span>
+                            <span style={{ fontSize: 12, color: "#6b5f47" }}>Est. Ship</span>
                             <span style={{ fontSize: 12 }}>{logEntry.checkOutDate || "—"}</span>
                           </div>
                         </>
@@ -293,19 +293,19 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
 
                     <div style={{ borderTop: "1px dashed #cabf9d", paddingTop: 12, marginBottom: 14 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-                        <span style={{ fontSize: 12, color: "#6b5f47" }}>Room Charge ({bill.nights} night{bill.nights !== 1 ? "s" : ""})</span>
+                        <span style={{ fontSize: 12, color: "#6b5f47" }}>Slot Reservation Charge ({bill.nights} night multiplier)</span>
                         <span style={{ fontSize: 13, fontWeight: 600 }}>₹{bill.roomTotal.toLocaleString()}</span>
                       </div>
                       
                       {bill.diningTotal > 0 && (
                         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-                          <span style={{ fontSize: 12, color: "#6b5f47" }}>Dining Charges ({bill.roomOrders.length} order{bill.roomOrders.length !== 1 ? "s" : ""})</span>
+                          <span style={{ fontSize: 12, color: "#6b5f47" }}>Custom T-Shirt Orders ({bill.roomOrders.length} order{bill.roomOrders.length !== 1 ? "s" : ""})</span>
                           <span style={{ fontSize: 13, fontWeight: 600 }}>₹{bill.diningTotal.toLocaleString()}</span>
                         </div>
                       )}
 
                       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-                        <span style={{ fontSize: 12, color: "#6b5f47" }}>Taxes (12% GST)</span>
+                        <span style={{ fontSize: 12, color: "#6b5f47" }}>GST (12% tax)</span>
                         <span style={{ fontSize: 13, fontWeight: 600 }}>₹{bill.tax.toLocaleString()}</span>
                       </div>
 
@@ -323,7 +323,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                         setReceiptSuccess(false);
                       }}
                     >
-                      Generate Invoice & Checkout
+                      Generate Invoice & Settle
                     </button>
                   </div>
                 );
@@ -333,16 +333,16 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
         </div>
       )}
 
-      {/* ── ACTIVITY LOG ── */}
+      {/* ── DISPATCH LOG ── */}
       {activeSection === "log" && (
         <div>
           <h3 className="hms-serif" style={{ fontSize: 20, color: "#1c3a2e", margin: "0 0 20px 0" }}>
-            Check-In / Check-Out Log
+            Drop Allocation & Dispatch Log
           </h3>
           {checkInLog.length === 0 ? (
             <div className="hms-card" style={{ textAlign: "center", color: "#6b5f47", padding: 40 }}>
               <div style={{ fontSize: 32, marginBottom: 12 }}>📋</div>
-              <p style={{ margin: 0 }}>No activity recorded yet. Check-Ins and Check-Outs will appear here.</p>
+              <p style={{ margin: 0 }}>No dispatch activity recorded yet.</p>
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -367,18 +367,18 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                       justifyContent: "center",
                       fontSize: 16
                     }}>
-                      {entry.type === "checkin" ? "✈️" : "🚪"}
+                      {entry.type === "checkin" ? "🏷️" : "🚚"}
                     </div>
                     <div>
                       <div style={{ fontWeight: 600, fontSize: 14 }}>{entry.guestName}</div>
                       <div style={{ fontSize: 12, color: "#6b5f47" }}>
-                        Room {entry.roomNumber} · {entry.type === "checkin" ? "Checked In" : "Checked Out"}
+                        Drop Slot #{entry.roomNumber} · {entry.type === "checkin" ? "Slot Allocated" : "Settled & Shipped"}
                       </div>
                     </div>
                   </div>
                   <div style={{ textAlign: "right" }}>
                     <div className="hms-mono" style={{ fontSize: 11, color: "#b9924f" }}>
-                      {entry.type === "checkin" ? "✓ IN" : "✗ OUT"}
+                      {entry.type === "checkin" ? "✓ ALLOCATED" : "✗ SHIPPED"}
                     </div>
                     <div style={{ fontSize: 11, color: "#6b5f47" }}>{entry.timestamp}</div>
                   </div>
@@ -409,18 +409,18 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
               {/* Receipt Header */}
               <div style={{ textAlign: "center", marginBottom: 20, borderBottom: "1px dashed #ddd1ae", paddingBottom: 16 }}>
                 <div className="hms-mono" style={{ fontSize: 10, letterSpacing: "0.25em", color: "#b9924f", marginBottom: 4 }}>TAX INVOICE / RECEIPT</div>
-                <h3 className="hms-serif" style={{ fontSize: 24, color: "#1c3a2e", margin: 0 }}>HOTEL VATAN'S PRIDE</h3>
-                <div style={{ fontSize: 11, color: "#6b5f47" }}>GT Road, Jalandhar · Ph: +91 98765 43210</div>
+                <h3 className="hms-serif" style={{ fontSize: 24, color: "#1c3a2e", margin: 0 }}>2V RETAILS</h3>
+                <div style={{ fontSize: 11, color: "#6b5f47" }}>Safidon, Jind, Haryana · Ph: +91 98765 43210</div>
               </div>
 
-              {/* Guest Details */}
+              {/* Customer Details */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, fontSize: 12.5, marginBottom: 18, color: "#241f1a" }}>
-                <div><strong>Guest:</strong> {checkoutRoom.guest ? checkoutRoom.guest.split(" (")[0] : "Walk-in Guest"}</div>
-                <div style={{ textAlign: "right" }}><strong>Room No:</strong> {checkoutRoom.number} ({checkoutRoom.type})</div>
+                <div><strong>Customer:</strong> {checkoutRoom.guest ? checkoutRoom.guest.split(" (")[0] : "Walk-in Customer"}</div>
+                <div style={{ textAlign: "right" }}><strong>Drop Slot:</strong> #{checkoutRoom.number} ({checkoutRoom.type} Series)</div>
                 {logEntry && (
                   <>
-                    <div><strong>Check-In:</strong> {logEntry.checkInDate}</div>
-                    <div style={{ textAlign: "right" }}><strong>Check-Out:</strong> {new Date().toISOString().split("T")[0]}</div>
+                    <div><strong>Allocated:</strong> {logEntry.checkInDate}</div>
+                    <div style={{ textAlign: "right" }}><strong>Ship Date:</strong> {new Date().toISOString().split("T")[0]}</div>
                   </>
                 )}
               </div>
@@ -436,17 +436,17 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                     </tr>
                   </thead>
                   <tbody>
-                    {/* Room charge */}
+                    {/* Slot charge */}
                     <tr style={{ borderBottom: "1px solid #eee" }}>
-                      <td style={{ padding: "8px 10px" }}>Room Charge ({checkoutRoom.type})</td>
+                      <td style={{ padding: "8px 10px" }}>Slot Reservation Fee ({checkoutRoom.type})</td>
                       <td style={{ padding: "8px 10px", textAlign: "right" }}>{bill.nights}</td>
                       <td style={{ padding: "8px 10px", textAlign: "right" }}>₹{bill.roomTotal.toLocaleString()}</td>
                     </tr>
-                    {/* Food charges */}
+                    {/* Apparel charges */}
                     {bill.roomOrders.map((o) => (
                       <tr key={o.id} style={{ borderBottom: "1px solid #eee" }}>
                         <td style={{ padding: "8px 10px" }}>
-                          <div>Dining Charge (Order #{o.id})</div>
+                          <div>Custom Apparel (Order #{o.id})</div>
                           <div style={{ fontSize: 10.5, color: "#6b5f47" }}>
                             {o.items.map((i) => `${i.name} x${i.qty}`).join(", ")}
                           </div>
@@ -475,7 +475,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                 </div>
               </div>
 
-              {/* Payment Processing Form (Staff choice) */}
+              {/* Payment Processing Form */}
               {!receiptSuccess ? (
                 <div>
                   <div style={{ marginBottom: 18 }}>
@@ -510,7 +510,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                         setReceiptSuccess(true);
                       }}
                     >
-                      Settle & Complete Checkout
+                      Settle & Dispatch Shipment
                     </button>
                     <button className="hms-btn ghost" onClick={() => setCheckoutRoom(null)}>Cancel</button>
                   </div>
@@ -522,7 +522,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                     padding: "12px 14px", color: "#4c7a3f", fontSize: 13.5, fontWeight: 600,
                     textAlign: "center"
                   }}>
-                    ✓ Invoice Settled via {checkoutPayMethod} · Checked Out Successfully
+                    ✓ Invoice Settled via {checkoutPayMethod} · Drop Dispatched & Logged
                   </div>
 
                   <div style={{ display: "flex", gap: 10 }}>
@@ -531,7 +531,7 @@ export default function CheckInOutTab({ rooms, orders, checkInGuest, checkOutGue
                       style={{ flex: 1, background: "#1c3a2e" }}
                       onClick={() => window.print()}
                     >
-                      🖨️ Print Receipt
+                      🖨️ Print Invoice
                     </button>
                     <button
                       className="hms-btn ghost"

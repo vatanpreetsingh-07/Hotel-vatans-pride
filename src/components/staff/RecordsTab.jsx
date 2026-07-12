@@ -10,7 +10,6 @@ const fmtDate = (d) => {
 };
 
 function parsePayment(guestName = "") {
-  // Extracts payment method and type from the parenthetical suffix
   const m = guestName.match(/\(([^)]+)\)/);
   if (!m) return { paymentLabel: "Pay at Counter", isPaid: false };
   const inner = m[1];
@@ -19,10 +18,9 @@ function parsePayment(guestName = "") {
 }
 
 function parseOrderType(guestName = "") {
-  if (/Delivered to Room/i.test(guestName)) return "Room Delivery";
-  if (/Takeaway/i.test(guestName)) return "Takeaway";
-  if (/Dine-in/i.test(guestName)) return "Dine-in";
-  return "Dine-in";
+  if (/Delivered to Room/i.test(guestName) || /Linked to Drop/i.test(guestName)) return "Slot Delivery";
+  if (/Takeaway/i.test(guestName) || /Self-Collection/i.test(guestName)) return "Self-Collection";
+  return "Standard Delivery";
 }
 
 function Badge({ label, color = "#6b5f47", bg = "#f4eee0" }) {
@@ -57,13 +55,13 @@ function SummaryCards({ checkInLog, orders, rooms }) {
     .reduce((s, o) => s + Number(o.total || 0), 0);
 
   const cards = [
-    { icon: "🛏️", label: "Check-Ins (Total)", value: totalCheckIns, color: "#1c3a2e" },
-    { icon: "🔑", label: "Check-Outs (Total)", value: totalCheckOuts, color: "#7c2d2d" },
-    { icon: "🏨", label: "Rooms Occupied Now", value: currentlyOccupied, color: "#b9924f" },
-    { icon: "🍽️", label: "Food Revenue (Total)", value: fmt(totalFoodRevenue), color: "#4c7a3f" },
-    { icon: "✅", label: "Food Paid Online", value: fmt(paidFoodRevenue), color: "#4c7a3f" },
-    { icon: "🏠", label: "Charged to Room", value: fmt(roomChargedFood), color: "#b9924f" },
-    { icon: "⏳", label: "Pending at Counter", value: fmt(pendingFoodPayment), color: "#7c2d2d" },
+    { icon: "🏷️", label: "Allocated Slots (Total)", value: totalCheckIns, color: "#1c3a2e" },
+    { icon: "🚚", label: "Shipped Drops (Total)", value: totalCheckOuts, color: "#7c2d2d" },
+    { icon: "📦", label: "Active Drop Slots", value: currentlyOccupied, color: "#b9924f" },
+    { icon: "💰", label: "Apparel Revenue (Total)", value: fmt(totalFoodRevenue), color: "#4c7a3f" },
+    { icon: "✅", label: "Paid Online", value: fmt(paidFoodRevenue), color: "#4c7a3f" },
+    { icon: "🔑", label: "Charged to Slot Deposit", value: fmt(roomChargedFood), color: "#b9924f" },
+    { icon: "⏳", label: "Pending Counter Settle", value: fmt(pendingFoodPayment), color: "#7c2d2d" },
   ];
 
   return (
@@ -83,16 +81,15 @@ function SummaryCards({ checkInLog, orders, rooms }) {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════════
-   CHECK-IN / CHECK-OUT LOG TABLE
+   DROP SLOTS LOG TABLE
    ══════════════════════════════════════════════════════════════════════════════ */
 function CheckInLogTable({ checkInLog, rooms, orders }) {
-  // Build enriched check-in records: for each check-in, find its check-out and calculate bill
   const checkIns = checkInLog.filter((l) => l.type === "checkin");
 
   return (
     <div>
       {checkIns.length === 0 && (
-        <div style={{ fontSize: 13, color: "#9c8862", padding: "20px 0" }}>No check-in records found.</div>
+        <div style={{ fontSize: 13, color: "#9c8862", padding: "20px 0" }}>No drop allocation records found.</div>
       )}
       {checkIns.map((entry) => {
         const checkOut = checkInLog.find(
@@ -101,14 +98,12 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
         const room = rooms.find((r) => r.number === entry.roomNumber);
         const rate = room ? room.rate : 0;
 
-        // Nights calculation
         const inDate = new Date(entry.timestamp);
         const outDate = checkOut ? new Date(checkOut.timestamp) : new Date();
         const diffMs = outDate - inDate;
         const nights = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
         const roomCharge = nights * rate;
 
-        // Dining charged to room
         const roomDining = orders.filter(
           (o) => o.roomNumber === entry.roomNumber &&
           /Charged to Room/i.test(o.guestName || "") &&
@@ -133,29 +128,29 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
               padding: "10px 14px", background: "#f9f5ec", borderBottom: "1px solid #ede3c8"
             }}>
               <span className="hms-mono" style={{ fontWeight: 700, color: "#1c3a2e", fontSize: 13 }}>
-                Room {entry.roomNumber}
+                Slot #{entry.roomNumber}
               </span>
               <span style={{ fontWeight: 600, fontSize: 13 }}>{entry.guestName}</span>
               {entry.phone && <Badge label={`📱 ${entry.phone}`} color="#6b5f47" />}
               {entry.idProof && <Badge label={`🪪 ${entry.idProof}`} color="#6b5f47" />}
               <div style={{ marginLeft: "auto" }}>
                 {isStillOccupied
-                  ? <Badge label="Currently Occupied" color="#b9924f" bg="#fdf3dc" />
-                  : <Badge label="Checked Out" color="#4c7a3f" bg="#eaf1e3" />}
+                  ? <Badge label="Active Allocation" color="#b9924f" bg="#fdf3dc" />
+                  : <Badge label="Shipped & Closed" color="#4c7a3f" bg="#eaf1e3" />}
               </div>
             </div>
 
             {/* Date grid */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0, padding: "10px 14px", borderBottom: "1px solid #f0e8d4" }}>
               <div>
-                <div style={{ fontSize: 10.5, color: "#9c8862", fontWeight: 600, marginBottom: 2 }}>CHECK-IN</div>
+                <div style={{ fontSize: 10.5, color: "#9c8862", fontWeight: 600, marginBottom: 2 }}>ALLOCATED ON</div>
                 <div style={{ fontSize: 12.5, color: "#1c3a2e" }}>{fmtDate(entry.timestamp)}</div>
-                {entry.checkInDate && <div style={{ fontSize: 11, color: "#9c8862" }}>({entry.checkInDate})</div>}
+                {entry.checkInDate && <div style={{ fontSize: 11, color: "#9c8862" }}>(Est: {entry.checkInDate})</div>}
               </div>
               <div>
-                <div style={{ fontSize: 10.5, color: "#9c8862", fontWeight: 600, marginBottom: 2 }}>CHECK-OUT</div>
+                <div style={{ fontSize: 10.5, color: "#9c8862", fontWeight: 600, marginBottom: 2 }}>SHIPPED / CLOSED</div>
                 <div style={{ fontSize: 12.5, color: checkOut ? "#1c3a2e" : "#b9924f" }}>
-                  {checkOut ? fmtDate(checkOut.timestamp) : "Still Occupied"}
+                  {checkOut ? fmtDate(checkOut.timestamp) : "In Production"}
                 </div>
               </div>
             </div>
@@ -164,12 +159,12 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
             <div style={{ padding: "10px 14px" }}>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: 8 }}>
                 {[
-                  { label: "Stay Duration", value: `${nights} night${nights !== 1 ? "s" : ""}` },
-                  { label: "Room Rate", value: fmt(rate) + "/night" },
-                  { label: "Room Charge", value: fmt(roomCharge), bold: true },
-                  { label: "Dining (Room)", value: fmt(diningTotal) },
+                  { label: "Reserve Duration", value: `${nights} day multiplier` },
+                  { label: "Slot Deposit Rate", value: fmt(rate) },
+                  { label: "Slot Charge", value: fmt(roomCharge), bold: true },
+                  { label: "Linked Orders", value: fmt(diningTotal) },
                   { label: "GST 12%", value: fmt(tax) },
-                  { label: "Grand Total", value: fmt(grandTotal), highlight: true },
+                  { label: "Invoice Grand Total", value: fmt(grandTotal), highlight: true },
                 ].map((item) => (
                   <div key={item.label} style={{
                     background: item.highlight ? "#1c3a2e" : "#f4eee0",
@@ -184,11 +179,11 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
                 ))}
               </div>
 
-              {/* Dining orders linked to this room stay */}
+              {/* Linked orders list */}
               {roomDining.length > 0 && (
                 <div style={{ marginTop: 10, borderTop: "1px dashed #ddd1ae", paddingTop: 10 }}>
                   <div style={{ fontSize: 11, fontWeight: 700, color: "#9c8862", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                    Dining Orders Charged to Room
+                    Custom apparel orders linked to this slot
                   </div>
                   {roomDining.map((o) => (
                     <div key={o.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#4a4232", padding: "3px 0", borderBottom: "1px solid #f0e8d4" }}>
@@ -207,7 +202,7 @@ function CheckInLogTable({ checkInLog, rooms, orders }) {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════════
-   FOOD ORDERS TABLE
+   APPAREL ORDERS TABLE
    ══════════════════════════════════════════════════════════════════════════════ */
 function FoodOrdersTable({ orders }) {
   const statusColors = {
@@ -215,15 +210,20 @@ function FoodOrdersTable({ orders }) {
     Prepared: "#d97706", Delivered: "#4c7a3f", Placed: "#8a7d5f", Served: "#4c7a3f"
   };
 
+  const statusDisplay = {
+    Received: "Design Approved", Accepted: "In Printing", Preparing: "Quality Check",
+    Prepared: "Dispatched", Delivered: "Completed", Placed: "Placed", Served: "Completed"
+  };
+
   return (
     <div style={{ overflowX: "auto" }}>
       {orders.length === 0 && (
-        <div style={{ fontSize: 13, color: "#9c8862", padding: "20px 0" }}>No food orders recorded.</div>
+        <div style={{ fontSize: 13, color: "#9c8862", padding: "20px 0" }}>No custom orders recorded.</div>
       )}
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 620 }}>
         <thead>
           <tr style={{ background: "#f4eee0", borderBottom: "2px solid #ddd1ae" }}>
-            {["#", "Guest", "Items", "Type", "Payment", "Amount", "Status", "Time"].map((h) => (
+            {["ID", "Customer", "Garments", "Fulfillment", "Payment", "Amount", "Status", "Placed On"].map((h) => (
               <th key={h} style={{ padding: "8px 10px", textAlign: "left", fontWeight: 700, color: "#1c3a2e", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>{h}</th>
             ))}
           </tr>
@@ -240,7 +240,7 @@ function FoodOrdersTable({ orders }) {
                 <td style={{ padding: "8px 10px", color: "#9c8862", fontFamily: "monospace" }}>#{o.id}</td>
                 <td style={{ padding: "8px 10px", fontWeight: 600 }}>
                   {guestBase}
-                  {o.roomNumber && <div style={{ fontSize: 10.5, color: "#b9924f" }}>Room {o.roomNumber}</div>}
+                  {o.roomNumber && <div style={{ fontSize: 10.5, color: "#b9924f" }}>Drop Slot #{o.roomNumber}</div>}
                 </td>
                 <td style={{ padding: "8px 10px", color: "#4a4232", maxWidth: 180 }}>
                   {o.items.map((i) => `${i.name} ×${i.qty}`).join(", ")}
@@ -250,7 +250,7 @@ function FoodOrdersTable({ orders }) {
                 </td>
                 <td style={{ padding: "8px 10px" }}>
                   <Badge
-                    label={isRoomCharge ? "Charged to Room" : (isPaid ? "Paid" : "Pending")}
+                    label={isRoomCharge ? "Slot Charged" : (isPaid ? "Paid" : "Pending")}
                     color={isRoomCharge ? "#b9924f" : (isPaid ? "#4c7a3f" : "#7c2d2d")}
                     bg={isRoomCharge ? "#fdf3dc" : (isPaid ? "#eaf1e3" : "#fdf0ef")}
                   />
@@ -258,7 +258,7 @@ function FoodOrdersTable({ orders }) {
                 </td>
                 <td style={{ padding: "8px 10px", fontWeight: 800, color: "#1c3a2e", fontFamily: "monospace" }}>{fmt(o.total)}</td>
                 <td style={{ padding: "8px 10px" }}>
-                  <Badge label={o.status} color={statusColors[o.status] || "#6b5f47"} />
+                  <Badge label={statusDisplay[o.status] || o.status} color={statusColors[o.status] || "#6b5f47"} />
                 </td>
                 <td style={{ padding: "8px 10px", color: "#9c8862", fontSize: 11.5, whiteSpace: "nowrap" }}>{fmtDate(o.time)}</td>
               </tr>
@@ -271,18 +271,17 @@ function FoodOrdersTable({ orders }) {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════════
-   PAYMENT LEDGER — all money flows in one view
+   PAYMENT LEDGER
    ══════════════════════════════════════════════════════════════════════════════ */
 function PaymentLedger({ orders, checkInLog, rooms }) {
-  // Build all payment events
   const events = [];
 
-  // Food orders → payment events
+  // Customizer orders → payment events
   orders.forEach((o) => {
     const { paymentLabel, isPaid } = parsePayment(o.guestName);
     const isRoomCharge = /Charged to Room/i.test(o.guestName || "");
     const method = isRoomCharge
-      ? "Charged to Room"
+      ? "Charged to Slot Deposit"
       : paymentLabel.includes("Paid via ")
         ? paymentLabel.replace("Paid via ", "")
         : "Pending at Counter";
@@ -290,7 +289,7 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
     events.push({
       id: `food-${o.id}`,
       time: o.time,
-      category: "Food",
+      category: "Apparel Order",
       description: `Order #${o.id} — ${o.items.map((i) => `${i.name} ×${i.qty}`).join(", ")}`,
       guest: o.guestName ? o.guestName.split(" (")[0] : "—",
       room: o.roomNumber,
@@ -302,7 +301,7 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
     });
   });
 
-  // Check-out events → final room + dining bill paid
+  // Check-out / dispatch events → final settlement
   const checkOuts = checkInLog.filter((l) => l.type === "checkout");
   checkOuts.forEach((co) => {
     const checkIn = checkInLog.find(
@@ -324,19 +323,18 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
     events.push({
       id: `checkout-${co.id}`,
       time: co.timestamp,
-      category: "Room Checkout",
-      description: `Room ${co.roomNumber} — ${nights} night${nights !== 1 ? "s" : ""} × ₹${rate} + Dining ₹${diningTotal.toLocaleString()} + GST`,
+      category: "Drop Dispatch Settle",
+      description: `Slot #${co.roomNumber} Settle — ${nights} days fee + apparel linked ₹${diningTotal.toLocaleString()} + GST`,
       guest: co.guestName || "—",
       room: co.roomNumber,
       paidAmount: grand,
       pendingAmount: 0,
       roomChargedAmount: 0,
-      method: "At Checkout",
+      method: "On Settle & Ship",
       status: "Settled",
     });
   });
 
-  // Sort newest first
   events.sort((a, b) => new Date(b.time) - new Date(a.time));
 
   const totalPaid = events.reduce((s, e) => s + e.paidAmount, 0);
@@ -344,8 +342,8 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
   const totalRoomCharged = events.reduce((s, e) => s + e.roomChargedAmount, 0);
 
   const catColors = {
-    "Food": { color: "#4c7a3f", bg: "#eaf1e3" },
-    "Room Checkout": { color: "#1c3a2e", bg: "#dce8e0" },
+    "Apparel Order": { color: "#4c7a3f", bg: "#eaf1e3" },
+    "Drop Dispatch Settle": { color: "#1c3a2e", bg: "#dce8e0" },
   };
 
   return (
@@ -353,10 +351,10 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
       {/* Totals Bar */}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 20 }}>
         {[
-          { label: "Total Collected", value: fmt(totalPaid + (totalRoomCharged)), color: "#4c7a3f", bg: "#eaf1e3" },
-          { label: "Online Paid", value: fmt(totalPaid), color: "#1c3a2e", bg: "#dce8e0" },
-          { label: "Room Charged (Dining)", value: fmt(totalRoomCharged), color: "#b9924f", bg: "#fdf3dc" },
-          { label: "Pending / Counter", value: fmt(totalPending), color: "#7c2d2d", bg: "#fdf0ef" },
+          { label: "Total Revenue Flow", value: fmt(totalPaid + totalRoomCharged), color: "#4c7a3f", bg: "#eaf1e3" },
+          { label: "Online Settlements", value: fmt(totalPaid), color: "#1c3a2e", bg: "#dce8e0" },
+          { label: "Slot Deposit Linked", value: fmt(totalRoomCharged), color: "#b9924f", bg: "#fdf3dc" },
+          { label: "Pending Settlements", value: fmt(totalPending), color: "#7c2d2d", bg: "#fdf0ef" },
         ].map((t) => (
           <div key={t.label} style={{ flex: "1 1 140px", background: t.bg, border: `1px solid ${t.color}33`, borderRadius: 8, padding: "10px 14px" }}>
             <div style={{ fontSize: 10.5, color: t.color, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 4 }}>{t.label}</div>
@@ -370,7 +368,7 @@ function PaymentLedger({ orders, checkInLog, rooms }) {
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 700 }}>
           <thead>
             <tr style={{ background: "#f4eee0", borderBottom: "2px solid #ddd1ae" }}>
-              {["Date/Time", "Category", "Guest", "Room", "Description", "Paid", "Pending", "Method"].map((h) => (
+              {["Date/Time", "Category", "Customer", "Slot ID", "Description", "Settled", "Pending", "Method"].map((h) => (
                 <th key={h} style={{ padding: "8px 10px", textAlign: "left", fontWeight: 700, color: "#1c3a2e", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>{h}</th>
               ))}
             </tr>
@@ -428,9 +426,9 @@ function ActivityTimeline({ checkInLog, orders }) {
       id: `log-${l.id}`,
       time: l.timestamp,
       type: l.type === "checkin" ? "check-in" : "check-out",
-      icon: l.type === "checkin" ? "🛎️" : "🔑",
-      title: l.type === "checkin" ? `Check-In: ${l.guestName}` : `Check-Out: ${l.guestName}`,
-      sub: `Room ${l.roomNumber}${l.phone ? ` · 📱 ${l.phone}` : ""}`,
+      icon: l.type === "checkin" ? "🏷️" : "🚚",
+      title: l.type === "checkin" ? `Slot Allocated: ${l.guestName}` : `Drop Shipped: ${l.guestName}`,
+      sub: `Drop Slot #${l.roomNumber}${l.phone ? ` · 📱 ${l.phone}` : ""}`,
       color: l.type === "checkin" ? "#1c3a2e" : "#7c2d2d",
     });
   });
@@ -441,8 +439,8 @@ function ActivityTimeline({ checkInLog, orders }) {
       id: `order-${o.id}`,
       time: o.time,
       type: "food-order",
-      icon: "🍽️",
-      title: `Food Order #${o.id} — ${o.guestName ? o.guestName.split(" (")[0] : "Guest"}`,
+      icon: "👕",
+      title: `Apparel Order #${o.id} — ${o.guestName ? o.guestName.split(" (")[0] : "Customer"}`,
       sub: `${o.items.map((i) => `${i.name} ×${i.qty}`).join(", ")} · ${fmt(o.total)} · ${paymentLabel}`,
       color: "#4c7a3f",
     });
@@ -456,12 +454,10 @@ function ActivityTimeline({ checkInLog, orders }) {
         <div style={{ fontSize: 13, color: "#9c8862", padding: "20px 0" }}>No activity recorded yet.</div>
       )}
       <div style={{ position: "relative" }}>
-        {/* Vertical line */}
         <div style={{ position: "absolute", left: 18, top: 0, bottom: 0, width: 2, background: "#e5dabc" }} />
 
         {events.map((e) => (
           <div key={e.id} style={{ display: "flex", gap: 16, marginBottom: 16, position: "relative" }}>
-            {/* Icon bubble */}
             <div style={{
               width: 38, height: 38, borderRadius: "50%", flexShrink: 0,
               background: e.color, display: "flex", alignItems: "center", justifyContent: "center",
@@ -486,10 +482,10 @@ function ActivityTimeline({ checkInLog, orders }) {
    ══════════════════════════════════════════════════════════════════════════════ */
 const SUB_TABS = [
   { key: "summary", label: "📊 Summary" },
-  { key: "checkins", label: "🛏️ Check-In / Out" },
-  { key: "food", label: "🍽️ Food Orders" },
+  { key: "checkins", label: "🏷️ Drop Allocations" },
+  { key: "food", label: "👕 Apparel Orders" },
   { key: "payments", label: "💰 Payment Ledger" },
-  { key: "timeline", label: "📋 Full Activity" },
+  { key: "timeline", label: "📋 Full Timeline" },
 ];
 
 export default function RecordsTab({ rooms, orders, checkInLog }) {
@@ -524,9 +520,9 @@ export default function RecordsTab({ rooms, orders, checkInLog }) {
   return (
     <div>
       <SectionHeading
-        eyebrow="Hotel Management"
-        title="Records & Ledger"
-        desc="Complete A-to-Z record of all hotel activity — check-ins, check-outs, food orders, payments and billing."
+        eyebrow="2V RETAILS Studio"
+        title="Fulfillment & Payment Ledger"
+        desc="Complete record of all studio activities — drop allocations, shipping logs, customized shirt sales, and invoice payments."
       />
 
       {/* ── Sub-tab bar ── */}
@@ -551,13 +547,13 @@ export default function RecordsTab({ rooms, orders, checkInLog }) {
         ))}
       </div>
 
-      {/* ── Filters (not shown on Summary) ── */}
+      {/* ── Filters ── */}
       {sub !== "summary" && (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
           <input
             className="hms-input"
             style={{ flex: "1 1 200px", fontSize: 13 }}
-            placeholder="🔍  Search by guest name or order ID…"
+            placeholder="🔍  Search by customer name or order ID…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -567,9 +563,9 @@ export default function RecordsTab({ rooms, orders, checkInLog }) {
             value={filterRoom}
             onChange={(e) => setFilterRoom(e.target.value)}
           >
-            <option value="">All Rooms</option>
+            <option value="">All Slots</option>
             {uniqueRooms.map((r) => (
-              <option key={r} value={String(r)}>Room {r}</option>
+              <option key={r} value={String(r)}>Slot #{r}</option>
             ))}
           </select>
           {(search || filterRoom) && (

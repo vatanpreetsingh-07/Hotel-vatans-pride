@@ -1,22 +1,20 @@
 export const MENU_ITEMS = [
-  { id: 1, name: "Paneer Tikka Masala", category: "Main Course", price: 280, veg: true, desc: "Cottage cheese in a smoky tomato-cashew gravy." },
-  { id: 2, name: "Butter Chicken", category: "Main Course", price: 340, veg: false, desc: "Slow-simmered tomato butter curry, tandoor chicken." },
-  { id: 3, name: "Dal Makhani", category: "Main Course", price: 220, veg: true, desc: "Black lentils, butter and cream, simmered overnight." },
-  { id: 4, name: "Tandoori Roti", category: "Breads", price: 35, veg: true, desc: "Whole wheat bread from the clay oven." },
-  { id: 5, name: "Garlic Naan", category: "Breads", price: 60, veg: true, desc: "Leavened flatbread, roasted garlic and butter." },
-  { id: 6, name: "Veg Biryani", category: "Rice", price: 260, veg: true, desc: "Basmati layered with saffron and seasonal vegetables." },
-  { id: 7, name: "Chicken Biryani", category: "Rice", price: 320, veg: false, desc: "Hyderabadi-style dum biryani, raita on the side." },
-  { id: 8, name: "Cold Coffee", category: "Beverages", price: 120, veg: true, desc: "House blend, chilled and whipped." },
-  { id: 9, name: "Masala Chai", category: "Beverages", price: 60, veg: true, desc: "Spiced Assam tea, hotel house blend." },
-  { id: 10, name: "Gulab Jamun", category: "Desserts", price: 110, veg: true, desc: "Milk dumplings in cardamom syrup, two pieces." },
-  { id: 11, name: "Continental Breakfast", category: "Breakfast", price: 250, veg: true, desc: "Toast, eggs to order, seasonal fruit, juice." },
-  { id: 12, name: "Club Sandwich", category: "Snacks", price: 190, veg: false, desc: "Triple-decker, chicken and egg, served with fries." },
+  { id: 1, name: "Classic Crewneck Tee", category: "T-Shirts", price: 499, veg: true, desc: "100% combed cotton, breathable, pre-shrunk daily wear crewneck t-shirt." },
+  { id: 2, name: "Heavyweight Oversized Tee", category: "Oversized", price: 699, veg: true, desc: "240 GSM heavy cotton loop knit, relaxed loose fit for streetwear fashion." },
+  { id: 3, name: "Cozy Premium Hoodie", category: "Hoodies", price: 1299, veg: true, desc: "320 GSM fleece lined hoodie, soft inner feel, spacious double-lined hood." },
+  { id: 4, name: "Vintage Wash Tee", category: "T-Shirts", price: 599, veg: true, desc: "Mineral acid-washed finish giving a retro distressed look. Ultra soft fabric." },
+  { id: 5, name: "Classic Sweatshirt", category: "Hoodies", price: 999, veg: true, desc: "Ribbed crewneck sweater, relaxed sleeves, versatile and warm fleece blend." },
+  { id: 6, name: "Drop Shoulder Crop Tee", category: "Oversized", price: 450, veg: true, desc: "Trendy cropped design with drop shoulder silhouette, premium cotton blend." },
+  { id: 7, name: "Full Sleeve Henley Tee", category: "T-Shirts", price: 650, veg: true, desc: "Three-button neckline, comfortable full sleeves, ideal for layering." },
+  { id: 8, name: "Premium Canvas Tote", category: "Accessories", price: 290, veg: true, desc: "Durable canvas shopper bag, perfect for prints and everyday carrying." },
+  { id: 9, name: "Classic Snapback Cap", category: "Accessories", price: 390, veg: false, desc: "Structured 6-panel dome, adjustable snap back closure, premium quality mesh." },
+  { id: 10, name: "Reflective Joggers", category: "Bottoms", price: 890, veg: true, desc: "Cotton fleece sweatpants with custom print-ready leg panels and pocket details." }
 ];
 
 export const ROOM_TYPES = {
-  Standard: { rate: 3500 },
-  Deluxe: { rate: 5200 },
-  Suite: { rate: 8800 },
+  Standard: { rate: 1499 }, // Pricing for standard drops
+  Deluxe: { rate: 2499 },   // Pricing for deluxe drops
+  Suite: { rate: 4999 },    // Pricing for suite/hoodie drops
 };
 
 export function seedRooms() {
@@ -45,4 +43,3 @@ export function seedRooms() {
 export const EMPLOYEES = [
   { id: "OWNER", name: "Vatan Preet Singh", role: "Owner & Manager", password: "VatanPride@2026" },
 ];
-

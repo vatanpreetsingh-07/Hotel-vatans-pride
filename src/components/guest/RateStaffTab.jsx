@@ -20,9 +20,9 @@ export default function RateStaffTab({ submitEmployeeRating, guest }) {
 
   return (
     <div>
-      <SectionHeading eyebrow="Feedback" title="Rate staff" desc="Recognize the team member who assisted you." />
+      <SectionHeading eyebrow="Feedback" title="Rate support team" desc="Recognize the designer or support member who assisted you." />
       <div className="hms-card" style={{ maxWidth: 460 }}>
-        <label className="hms-label">Staff member</label>
+        <label className="hms-label">Support member</label>
         <select className="hms-select" value={empId} onChange={(e) => setEmpId(e.target.value)} style={{ marginBottom: 16 }}>
           {EMPLOYEES.map((e) => <option key={e.id} value={e.id}>{e.name} — {e.role}</option>)}
         </select>
