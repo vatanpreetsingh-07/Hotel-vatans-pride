@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function IntroScreen({ onEnter }) {
+export default function IntroScreen({ onEnter, onOwnerLogin }) {
   return (
     <div className="hms" style={{ backgroundColor: "#f4eee0", minHeight: "100vh" }}>
       {/* Sticky Top Header */}
@@ -18,9 +18,14 @@ export default function IntroScreen({ onEnter }) {
         <div className="hms-mono" style={{ fontSize: 13, letterSpacing: "0.25em", color: "#b9924f", fontWeight: 600 }}>
           2V RETAILS
         </div>
-        <button className="hms-btn brass" onClick={onEnter} style={{ fontSize: 12, padding: "8px 16px" }}>
-          Enter Studio
-        </button>
+        <div style={{ display: "flex", gap: 12 }}>
+          <button className="hms-btn ghost" onClick={onOwnerLogin} style={{ fontSize: 12, padding: "8px 16px", color: "#f4eee0", borderColor: "#b9924f50" }}>
+            Owner Login
+          </button>
+          <button className="hms-btn brass" onClick={onEnter} style={{ fontSize: 12, padding: "8px 16px" }}>
+            Enter Studio
+          </button>
+        </div>
       </header>
 
       {/* Hero Section */}

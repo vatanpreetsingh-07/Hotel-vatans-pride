@@ -32,6 +32,7 @@ export default function App() {
     }
   });
   const [loading, setLoading] = useState(true);
+  const [showOwnerAuth, setShowOwnerAuth] = useState(false);
 
   function notify(msg) {
     setToast(msg);
@@ -204,6 +205,7 @@ export default function App() {
     setSession(null);
     setCart([]);
     setShowIntro(true);
+    setShowOwnerAuth(false);
   }
 
   // ── Room actions ──────────────────────────────────────────────────────────
@@ -302,9 +304,9 @@ export default function App() {
     });
   }
 
-  async function placeOrder(orderOption = "dinein", paymentDetails = null) {
+  async function placeOrder(orderOption = "dinein", paymentDetails = null, customGuest = null) {
     if (cart.length === 0 || !session) return;
-    const guest = session.data;
+    const guest = customGuest || session.data;
     const myRoom = rooms.find((r) => r.guest && r.guest.startsWith(guest.name));
     const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
     const items = cart.map((c) => ({ name: c.name, qty: c.qty, price: c.price }));
@@ -429,18 +431,17 @@ export default function App() {
     <div>
       <GlobalStyle />
       <Toast message={toast} />
-      {!session && showIntro && (
-        <IntroScreen onEnter={() => setShowIntro(false)} />
+      {!session && !showOwnerAuth && (
+        <IntroScreen
+          onEnter={() => setSession({ type: "guest", data: { name: "Guest Customer", email: "guest@2vretails.com" } })}
+          onOwnerLogin={() => setShowOwnerAuth(true)}
+        />
       )}
-      {!session && !showIntro && (
+      {!session && showOwnerAuth && (
         <AuthScreen
-          users={users}
-          onSignUp={handleSignUp}
-          onSignIn={handleSignIn}
-          onResetPassword={handleResetPassword}
           onEmployeeLogin={handleEmployeeLogin}
           notify={notify}
-          onBack={() => setShowIntro(true)}
+          onBack={() => setShowOwnerAuth(false)}
         />
       )}
       {session && session.type === "guest" && (

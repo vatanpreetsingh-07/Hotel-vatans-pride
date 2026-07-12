@@ -35,6 +35,10 @@ export default function MenuTab({ addToOrder, cart, placeOrder, rooms, guest }) 
   const [selectedColor, setSelectedColor] = useState(COLORS[0]);
   const [selectedSize, setSelectedSize] = useState("L");
 
+  // Customer Checkout Details
+  const [checkoutName, setCheckoutName] = useState("");
+  const [checkoutEmail, setCheckoutEmail] = useState("");
+
   const categories = ["All", ...Array.from(new Set(MENU_ITEMS.map((m) => m.category)))];
   const items = activeCategory === "All" ? MENU_ITEMS : MENU_ITEMS.filter((m) => m.category === activeCategory);
   
@@ -275,6 +279,31 @@ export default function MenuTab({ addToOrder, cart, placeOrder, rooms, guest }) 
                   <span className="hms-mono" style={{ color: "#1c3a2e" }}>₹{total}</span>
                 </div>
 
+                {/* Customer Contact Details */}
+                <div style={{ marginBottom: 12 }}>
+                  <label className="hms-label">Your Full Name *</label>
+                  <input
+                    required
+                    className="hms-input"
+                    value={checkoutName}
+                    onChange={(e) => setCheckoutName(e.target.value)}
+                    placeholder="e.g. Rahul Sharma"
+                    style={{ fontSize: 13, padding: "8px 10px" }}
+                  />
+                </div>
+                <div style={{ marginBottom: 14 }}>
+                  <label className="hms-label">Your Email Address *</label>
+                  <input
+                    required
+                    type="email"
+                    className="hms-input"
+                    value={checkoutEmail}
+                    onChange={(e) => setCheckoutEmail(e.target.value)}
+                    placeholder="e.g. rahul@example.com"
+                    style={{ fontSize: 13, padding: "8px 10px" }}
+                  />
+                </div>
+
                 {/* Delivery Option */}
                 <div style={{ marginBottom: 14 }}>
                   <label className="hms-label">Fulfillment Option</label>
@@ -328,10 +357,22 @@ export default function MenuTab({ addToOrder, cart, placeOrder, rooms, guest }) 
                   className="hms-btn brass"
                   style={{ width: "100%" }}
                   onClick={() => {
+                    if (!checkoutName.trim() || !checkoutEmail.trim()) {
+                      alert("Please enter your name and email address to proceed.");
+                      return;
+                    }
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(checkoutEmail.trim())) {
+                      alert("Please enter a valid email address.");
+                      return;
+                    }
+                    const customGuest = {
+                      name: checkoutName.trim(),
+                      email: checkoutEmail.trim().toLowerCase()
+                    };
                     if (payMethod === "pay_now") {
                       setShowPayment(true);
                     } else {
-                      placeOrder(orderOption, null);
+                      placeOrder(orderOption, null, customGuest);
                     }
                   }}
                 >
@@ -352,7 +393,10 @@ export default function MenuTab({ addToOrder, cart, placeOrder, rooms, guest }) 
           onClose={() => setShowPayment(false)}
           onSuccess={(details) => {
             setShowPayment(false);
-            placeOrder(orderOption, details);
+            placeOrder(orderOption, details, {
+              name: checkoutName.trim(),
+              email: checkoutEmail.trim().toLowerCase()
+            });
           }}
         />
       )}
